@@ -9536,58 +9536,86 @@ html[data-mn][data-mn][data-mn][data-mn][data-theme="dark"][data-theme="dark"][d
 html[data-mn][data-mn][data-mn][data-mn][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"]:root #app .mn-sup .pk-chip a{color:#7FDBA2}
 html[data-mn][data-mn][data-mn][data-mn][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"]:root #app .mn-sup .lk a:not(.pri){background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important;color:#F4F4EE!important}
 </style>
-<!-- ===================== TRAKTIR v2 · Pak Yood =====================
-     Bukti bayar (OCR) + hadiah PDF + nama & pesan + dinding + pemicu cerdas.
+<!-- ===================== TRAKTIR v3 · Pak Yood =====================
+     Nama + nominal + foto bukti (jujur-jujuran, tidak dicek) -> langsung masuk daftar kontributor.
+     Avatar & border nama mengikuti jenjang: Basic (<Rp10.000), Premium (Rp10.000+), Super Premium (Rp20.000+).
      Modal QRIS asli tetap dipakai; blok ini hanya MENAMBAHKAN isinya. -->
 <script>
 (function(){try{
-/* >>>>>> [ISI DI SINI] URL Web App Apps Script (berakhiran /exec) <<<<<< */
-const API='https://script.google.com/macros/s/AKfycbz6WGmk1Es_9a_hfHtDzsqtVNSQ_1qjKOoMstaN9PbTgdarAEGJJBp82cVStHKF7v71/exec';
-/* ID file PDF hadiah TIDAK di sini: ada di Code.gs (LINK_HADIAH_PDF) supaya tidak terekspos di HTML */
+const API='https://script.google.com/macros/s/AKfycbwhzNISUIdKaOf-ESuNcaTOKyi1OINRiLMZJMcZdIxvF81a0oNdOi_1b-mBkwOgeGiK8A/exec';
 const GK='pyd_gift',M3='pyd_kopi_m3',SK='pyd_streak_seen';
+const NS='http://www.w3.org/2000/svg';
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const okUrl=u=>/^https:\/\/drive\.google\.com\//.test(u||'');
-const gift=()=>{try{const g=JSON.parse(ls.g(GK)||'null');return g&&okUrl(g.url)?g:null}catch(e){return null}};
+const TIERS=[{id:'super',min:20000,label:'Super Premium'},{id:'premium',min:10000,label:'Premium'},{id:'basic',min:0,label:'Basic'}];
+const TL={basic:'Basic',premium:'Premium',super:'Super Premium'};
+const tierOf=n=>TIERS.find(t=>n>=t.min)||TIERS[2];
+const parseAmt=v=>{const d=String(v||'').replace(/\D/g,'');return d?parseInt(d,10):0};
+const fmt=n=>n?Number(n).toLocaleString('id-ID'):'';
+const gift=()=>{try{const g=JSON.parse(ls.g(GK)||'null');return g&&(g.nama||g.tier||g.url)?g:null}catch(e){return null}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const V=()=>document.querySelector('.view');
 const open=(f,c)=>window.__kopi&&window.__kopi(f,c);
 
+/* ---- sprite avatar (SVG, satu kali) ---- */
+document.body.insertAdjacentHTML('beforeend',`<svg id="pk-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="pkg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8B994"/><stop offset="1" stop-color="#E0643A"/></linearGradient>
+<linearGradient id="pkg-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A99BFF"/><stop offset="1" stop-color="#3F6FE6"/></linearGradient>
+<linearGradient id="pkg-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEB94"/><stop offset=".55" stop-color="#F3AE1E"/><stop offset="1" stop-color="#BF6E04"/></linearGradient>
+<symbol id="pk-av-basic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="url(#pkg-b)"/>
+<path d="M20 17.5c-1.6-1.8 1.6-3 0-5M24 17.5c-1.6-1.8 1.6-3 0-5M28 17.5c-1.6-1.8 1.6-3 0-5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M14 22h20v5.5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#fff"/>
+<path d="M34 24.2h1.9a3.2 3.2 0 0 1 0 6.4h-2.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="24" cy="22" rx="10" ry="2" fill="#7A4326"/>
+<ellipse cx="24" cy="37.6" rx="11.5" ry="2.2" fill="#fff" fill-opacity=".8"/></symbol>
+<symbol id="pk-av-premium" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="url(#pkg-p)"/>
+<circle cx="24" cy="24" r="21.4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>
+<path d="M20 17.5c-1.6-1.8 1.6-3 0-5M24 17.5c-1.6-1.8 1.6-3 0-5M28 17.5c-1.6-1.8 1.6-3 0-5" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M14 22h20v5.5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#fff"/>
+<path d="M34 24.2h1.9a3.2 3.2 0 0 1 0 6.4h-2.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="24" cy="22" rx="10" ry="2" fill="#4B3A8F"/>
+<path d="M24.00 25.50L24.91 27.95L27.52 28.06L25.47 29.68L26.17 32.19L24.00 30.75L21.83 32.19L22.53 29.68L20.48 28.06L23.09 27.95z" fill="#5B5BE0"/>
+<path d="M38.5 7.5l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z" fill="#fff"/>
+<ellipse cx="24" cy="37.6" rx="11.5" ry="2.2" fill="#fff" fill-opacity=".85"/></symbol>
+<symbol id="pk-av-super" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="url(#pkg-s)"/>
+<circle cx="24" cy="24" r="21.4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>
+<path d="M15.5 18.5l-1.6-8.6 5.3 4.4L24 7.2l4.8 7.1 5.3-4.4-1.6 8.6z" fill="#FFF8DC" stroke="#9A5B00" stroke-width=".8" stroke-linejoin="round"/>
+<circle cx="13.9" cy="9.4" r="1.3" fill="#E5484D"/><circle cx="24" cy="6.6" r="1.6" fill="#2F6BFF"/><circle cx="34.1" cy="9.4" r="1.3" fill="#E5484D"/>
+<path d="M14 22.5h20v5.2a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#fff" stroke="#8A4B00" stroke-opacity=".28" stroke-width=".8"/>
+<path d="M34 24.5h1.9a3.1 3.1 0 0 1 0 6.2h-2.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="24" cy="22.5" rx="10" ry="2" fill="#6B3A1C"/>
+<path d="M8.6 17.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8zM40 14.4l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#fff"/>
+<ellipse cx="24" cy="38" rx="11.5" ry="2.2" fill="#fff" fill-opacity=".85"/></symbol>
+</defs></svg>`);
+
 const st=document.createElement('style');st.textContent=`
+@property --pk-a{syntax:'<angle>';inherits:false;initial-value:0deg}
 .pk-info{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:rgba(239,138,92,.13);border:1px solid rgba(239,138,92,.3);font-size:13px;line-height:1.5;color:var(--ink)}
 .pk-up{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(0,0,0,.16)}
 :is(#kopi-box,#pk-box) .pk-open{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(46,160,90,.45);background:linear-gradient(135deg,rgba(46,160,90,.15),rgba(46,160,90,.05));color:var(--ink);transition:transform .1s,background .15s}
 :is(#kopi-box,#pk-box) .pk-open:hover{background:rgba(46,160,90,.2)}
 :is(#kopi-box,#pk-box) .pk-open:active{transform:scale(.98)}
-.pk-open .gi{flex:none;width:40px;height:40px;border-radius:50%;background:#2EA05A;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 6px 12px -6px rgba(46,160,90,.9)}
 .pk-open .gt{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .pk-open .gt b{font-size:14.5px;font-weight:800}
 .pk-open .gt small{font-size:12.5px;font-weight:600;color:var(--mute)}
 .pk-open .gc{flex:none;font-size:22px;line-height:1;color:var(--mute);transition:transform .2s}
-.pk-open[aria-expanded=true] .gc{transform:rotate(90deg)}
-:is(#kopi-box,#pk-box) .pk-btn,:is(#kopi-box,#pk-box) .pk-go,:is(#kopi-box,#pk-box) .pk-pick{display:flex;align-items:center;justify-content:center;width:100%;padding:12px;border-radius:14px;font-size:14px;font-weight:800;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+:is(#kopi-box,#pk-box) .pk-go,:is(#kopi-box,#pk-box) .pk-pick{display:flex;align-items:center;justify-content:center;width:100%;padding:12px;border-radius:14px;font-size:14px;font-weight:800;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
 :is(#kopi-box,#pk-box) .pk-go{background:var(--ink);color:var(--cream);margin-top:8px}
 :is(#kopi-box,#pk-box) .pk-go:disabled{opacity:.4;cursor:not-allowed}
 :is(#kopi-box,#pk-box) .pk-pick{border-style:dashed;font-weight:700;margin-top:8px}
-.pk-form{margin-top:10px;padding:12px;border-radius:16px;background:rgba(0,0,0,.035)}.pk-form[hidden]{display:none}
 .pk-in{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#222;font:inherit;font-size:14px;margin-top:8px;resize:none}
 .pk-st{margin-top:10px;font-size:13px;line-height:1.5;text-align:center;color:var(--mute)}
 .pk-st.load::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pks .8s linear infinite}
 .pk-st.err{color:#B4452B;background:rgba(180,69,43,.08);padding:9px 11px;border-radius:12px}
 @keyframes pks{to{transform:rotate(360deg)}}
-.pk-ok{margin:0 0 12px;padding:14px;border-radius:16px;background:rgba(46,160,90,.12);border:1px solid rgba(46,160,90,.35);font-size:13.5px;line-height:1.55;color:var(--ink)}
-:is(#kopi-box,#pk-box) a.pk-dl{display:flex;align-items:center;justify-content:center;margin-top:10px;padding:13px;border-radius:14px;background:#2EA05A;color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.pk-ok{margin:0 0 12px;padding:14px;border-radius:16px;background:rgba(46,160,90,.12);border:1px solid rgba(46,160,90,.35);font-size:13.5px;line-height:1.55;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .pk-wall{margin-top:14px}.pk-wall h4{margin:0 0 8px;font-size:13px;color:var(--ink)}
-.pk-wc{padding:10px 12px;margin-bottom:8px;border-radius:14px;background:rgba(0,0,0,.04);font-size:13px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
-.pk-wc p{margin:0 0 4px}.pk-wc b{font-size:12px;color:var(--mute)}
-.pk-res{margin:12px 0 0;display:flex;justify-content:center}
 .pk-str{position:relative;margin:0 0 14px;padding:16px 40px 16px 16px;border-radius:20px;background:rgba(239,138,92,.14);border:1px solid rgba(239,138,92,.35);color:var(--ink)}
 .pk-str b{display:block;font-size:12px;margin-bottom:4px;color:var(--mute)}
 .pk-str p{margin:0 0 10px;font-size:14px;line-height:1.55}
 .pk-str .pk-btn{width:auto;padding:9px 16px;border-radius:12px;border:0;background:var(--y,#F5C84B);color:#111;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .pk-str .pk-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.07);color:var(--ink);font-size:16px;cursor:pointer}
+.pk-res{margin:12px 0 0;display:flex;justify-content:center}
 .pk-hw{margin:18px 0}.pk-hw h2{margin:0 0 10px;font-size:18px;color:var(--ink)}
-.pk-hs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.pk-hs .pk-wc{flex:0 0 78%;max-width:280px;margin:0;scroll-snap-align:start;background:rgba(239,138,92,.1)}
 #pk-ov{position:fixed;inset:0;z-index:100000;background:rgba(15,15,15,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;animation:kfd .2s ease}
 #pk-box{position:relative;background:var(--cream);color:var(--ink);border:1px solid rgba(0,0,0,.08);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-width:360px;width:100%;max-height:94vh;overflow:auto;padding:22px 20px 16px;font-family:var(--ui,inherit);animation:kpop .3s cubic-bezier(.2,1.2,.4,1)}
 #pk-box *{box-sizing:border-box}#pk-box button{font:inherit;cursor:pointer}
@@ -9597,64 +9625,91 @@ const st=document.createElement('style');st.textContent=`
 #pk-box .pk-prev{display:block;width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid rgba(0,0,0,.1)}
 #pk-box .pk-prev[hidden]{display:none}
 #pk-box .pk-back{display:block;margin:10px auto 0;padding:4px 8px;background:transparent;border:0;font-size:12.5px;font-weight:600;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){#pk-ov,#pk-box{animation:none}}
-@media(prefers-reduced-motion:reduce){.pk-st.load::before{animation:none}}`;
+.pk-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#pk-box .pk-qb{padding:9px 4px;border-radius:12px;border:1px solid rgba(0,0,0,.18);background:transparent;color:var(--ink);font-weight:700;font-size:13px}
+#pk-box .pk-qb[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pk-pvw{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:62px;justify-content:center}
+.pk-pvw small{font-size:12px;color:var(--mute)}
+/* ===== nama kontributor: avatar + border sesuai jenjang ===== */
+.pk-nms{display:flex;flex-wrap:wrap;gap:8px}
+.pk-nms .pk-more{align-self:center;font-size:12px;color:var(--mn-mute,#6B6F7A)}
+.pk-nm{--pk-bg:var(--mn-surface,#fff);display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:3px 13px 3px 3px;border-radius:999px;border:2px solid transparent;font-size:13px;font-weight:700;line-height:1.2;color:var(--mn-ink,#22242A);vertical-align:middle}
+.pk-nm .av{width:30px;height:30px;flex:none;display:block}
+.pk-nm .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-nm.big{font-size:15px;padding:4px 16px 4px 4px}.pk-nm.big .av{width:40px;height:40px}
+.pk-t-basic{border-width:1.5px;background:linear-gradient(var(--pk-bg),var(--pk-bg)) padding-box,linear-gradient(135deg,#EFC0A3,#DD8B63) border-box}
+.pk-t-premium{background:linear-gradient(var(--pk-bg),var(--pk-bg)) padding-box,linear-gradient(135deg,#A596FF,#4F86F7 55%,#A596FF) border-box;box-shadow:0 5px 14px -7px rgba(88,101,242,.85)}
+.pk-t-super{border-width:2.5px;font-weight:800;background:linear-gradient(rgba(255,205,80,.17),rgba(255,205,80,.17)) padding-box,linear-gradient(var(--pk-bg),var(--pk-bg)) padding-box,conic-gradient(from var(--pk-a),#FFE680,#F3AE1E,#FFF4C2,#C47406,#FFE680) border-box;box-shadow:0 0 0 1px rgba(243,174,30,.22),0 8px 20px -8px rgba(243,174,30,.95);animation:pkspin 5s linear infinite}
+@keyframes pkspin{to{--pk-a:360deg}}
+@media(prefers-reduced-motion:reduce){#pk-ov,#pk-box{animation:none}.pk-st.load::before{animation:none}.pk-t-super{animation:none}}`;
 document.head.appendChild(st);
 
-/* ---- dinding pesan (GET) ---- */
+/* ---- avatar & chip nama ---- */
+const av=t=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class','av');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');const u=document.createElementNS(NS,'use');u.setAttribute('href','#pk-av-'+t);s.append(u);return s};
+const chip=(nama,tier,big)=>{const t=TL[tier]?tier:'basic',c=el('span','pk-nm pk-t-'+t+(big?' big':''));c.title=TL[t];c.append(av(t),el('span','tx',nama));return c};
+const wallBox=(items,max)=>{const w=el('div','pk-nms');items.slice(0,max).forEach(m=>w.append(chip(m.nama,m.tier)));if(items.length>max)w.append(el('span','pk-more','+'+(items.length-max)+' lainnya'));return w};
+
+/* ---- daftar kontributor (GET) ---- */
 let wall=null,wt=0;
 const loadWall=async()=>{if(wall&&Date.now()-wt<3e5)return wall;
- try{const j=await(await fetch(API+'?action=dinding')).json();wall=Array.isArray(j.items)?j.items:[];wt=Date.now()}catch(e){wall=wall||[]}return wall};
-const wc=m=>{const c=el('div','pk-wc');c.append(el('p','',m.pesan),el('b','','— '+m.nama));return c};
+ try{const j=await(await fetch(API+'?action=dinding')).json();
+  wall=Array.isArray(j.items)?j.items.filter(m=>m&&typeof m.nama==='string'&&m.nama).map(m=>({nama:m.nama,tier:TL[m.tier]?m.tier:'basic'})):[];wt=Date.now()}catch(e){wall=wall||[]}return wall};
 
 /* ---- kompres gambar: maks 800px, JPEG 0.8 ---- */
 const compress=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{
  const k=Math.min(1,800/i.width),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};i.src=r.result};r.readAsDataURL(f)});
 
-/* ---- kotak sukses + tombol download hijau ---- */
-const doneBox=(url,nama,msg)=>{const d=el('div','pk-ok');
- d.append(el('div','',msg||('Makasih banyak'+(nama?', '+nama:'')+', sudah traktir Pak Yood. Ini hadiah Cheat Sheet 16 Tenses buat kamu.')));
- const a=el('a','pk-dl','Download PDF Cheat Sheet 16 Tenses');a.href=url;a.target='_blank';a.rel='noopener noreferrer';d.append(a);return d};
+/* ---- kotak terima kasih (setelah kirim) ---- */
+const doneBox=g=>{const d=el('div','pk-ok');
+ d.append(el('div','','Makasih banyak'+(g.nama?', '+g.nama:'')+', sudah traktir Pak Yood.'));
+ if(g.nama)d.append(chip(g.nama,g.tier||'basic',true));return d};
 
-/* ---- tombol di modal QRIS -> membuka POP-UP LANJUTAN untuk upload bukti ---- */
+/* ---- tombol di modal QRIS -> POP-UP LANJUTAN ---- */
 const uploadBox=box=>{
  const w=el('div','pk-up'),b=el('button','pk-open'),gt=el('span','gt');
- b.setAttribute('aria-label','Sudah Traktir? Upload Bukti & Ambil Hadiah');b.setAttribute('aria-haspopup','dialog');
- gt.append(el('b','','Sudah traktir?'),el('small','','Upload bukti, ambil hadiah'));b.append(gt,el('span','gc','›'));
+ b.setAttribute('aria-label','Sudah traktir? Masukkan namamu ke daftar kontributor');b.setAttribute('aria-haspopup','dialog');
+ gt.append(el('b','','Sudah traktir?'),el('small','','Masukkan namamu ke daftar kontributor'));b.append(gt,el('span','gc','›'));
  b.onclick=()=>openUpload(box);w.append(b);return w};
 
 const openUpload=main=>{
  if(document.getElementById('pk-ov'))return;
- const ov=el('div');ov.id='pk-ov';const bx=el('div');bx.id='pk-box';bx.setAttribute('role','dialog');bx.setAttribute('aria-modal','true');bx.setAttribute('aria-label','Ambil hadiah');
+ const ov=el('div');ov.id='pk-ov';const bx=el('div');bx.id='pk-box';bx.setAttribute('role','dialog');bx.setAttribute('aria-modal','true');bx.setAttribute('aria-label','Masukkan namamu');
  let pu=null;const close=()=>{if(pu)URL.revokeObjectURL(pu);ov.remove()};
  const x=el('button','pk-x2','×');x.setAttribute('aria-label','Tutup');x.onclick=close;
- const nm=el('input','pk-in');nm.placeholder='Namamu (boleh dikosongkan)';nm.maxLength=40;try{nm.value=(window.P&&P.name)||''}catch(e){}
- const ms=el('textarea','pk-in');ms.placeholder='Kesan & pesan buat Pak Yood (opsional, tampil di aplikasi)';ms.maxLength=200;ms.rows=3;
+ const nm=el('input','pk-in');nm.placeholder='Nama yang mau ditampilkan';nm.maxLength=40;nm.autocomplete='nickname';try{nm.value=(window.P&&P.name)||''}catch(e){}
+ const am=el('input','pk-in');am.placeholder='Nominal traktir (Rp)';am.inputMode='numeric';am.autocomplete='off';am.setAttribute('aria-label','Nominal traktir dalam rupiah');
+ const qk=el('div','pk-quick'),qbs=[5000,10000,20000].map(v=>{const b=el('button','pk-qb','Rp'+fmt(v));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{am.value=fmt(v);upd()};qk.append(b);return [b,v]});
+ const pvw=el('div','pk-pvw');pvw.setAttribute('aria-live','polite');
  const fi=el('input');fi.type='file';fi.accept='image/*';fi.hidden=true;
- const pick=el('button','pk-pick','📷 Pilih foto bukti transfer'),pv=el('img','pk-prev');pv.hidden=true;pv.alt='Pratinjau bukti transfer';
- const go=el('button','pk-go','Kirim & Ambil Hadiah');go.disabled=true;
+ const pick=el('button','pk-pick','Pilih foto bukti transfer'),pv=el('img','pk-prev');pv.hidden=true;pv.alt='Pratinjau bukti transfer';
+ const go=el('button','pk-go','Kirim');go.disabled=true;
  const s=el('div','pk-st');s.setAttribute('role','status');
  const no=el('button','pk-back','Nanti saja');no.onclick=close;
+ const upd=()=>{const a=parseAmt(am.value),t=tierOf(a).id,n=nm.value.trim();
+  if(a)am.value=fmt(a);else if(!/\d/.test(am.value))am.value='';
+  qbs.forEach(([b,v])=>b.setAttribute('aria-pressed',String(a===v)));
+  pvw.replaceChildren(chip(n||'Namamu',t,true),el('small','','Tampilan di daftar: '+TL[t]));
+  go.disabled=!(n&&a>0&&fi.files[0])};
+ nm.oninput=upd;am.oninput=upd;
  pick.onclick=()=>fi.click();
- fi.onchange=()=>{const f=fi.files[0];if(!f)return;if(pu)URL.revokeObjectURL(pu);pu=URL.createObjectURL(f);pv.src=pu;pv.hidden=false;pick.textContent='🔄 Ganti foto';go.disabled=false;s.textContent='';s.className='pk-st'};
- go.onclick=async()=>{if(!fi.files[0])return;go.disabled=pick.disabled=true;s.className='pk-st load';
-  const T=['Pak Yood lagi ngecek bukti transfermu… ☕','Lagi baca nominalnya, sabar ya…','Hampir selesai, tinggal nyocokin penerimanya…'];let i=0;s.textContent=T[0];
-  const tm=setInterval(()=>{i=(i+1)%T.length;s.textContent=T[i]},2500);
+ fi.onchange=()=>{const f=fi.files[0];if(!f)return;if(pu)URL.revokeObjectURL(pu);pu=URL.createObjectURL(f);pv.src=pu;pv.hidden=false;pick.textContent='Ganti foto';s.textContent='';s.className='pk-st';upd()};
+ go.onclick=async()=>{if(go.disabled)return;go.disabled=pick.disabled=true;s.className='pk-st load';s.textContent='Lagi mencatat namamu…';
   try{
-   const img=await compress(fi.files[0]),nama=nm.value.trim();
-   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({image:img,name:nama,message:ms.value.trim()})});
+   const img=await compress(fi.files[0]),nama=nm.value.trim(),amt=parseAmt(am.value);
+   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({image:img,name:nama,amount:amt})});
    const j=await r.json();
-   if(j.status==='success'&&okUrl(j.downloadUrl)){
-    ls.s(GK,JSON.stringify({url:j.downloadUrl,nama:nama,t:Date.now()}));wall=null;
-    if(main.isConnected){const u=main.querySelector('.pk-up'),n=main.querySelector('.pk-info');if(u)u.replaceWith(doneBox(j.downloadUrl,nama,j.message));if(n)n.remove()}
+   if(j.status==='success'){
+    const tier=TL[j.tier]?j.tier:tierOf(amt).id,g={nama:nama,tier:tier,t:Date.now()};
+    ls.s(GK,JSON.stringify(g));wall=null;
+    if(main.isConnected){const u=main.querySelector('.pk-up'),n=main.querySelector('.pk-info');if(u)u.replaceWith(doneBox(g));if(n)n.remove()}
     const cl=el('button','pk-back','Tutup');cl.onclick=close;
-    bx.replaceChildren(x,el('h3','','🎁 Hadiahmu sudah terbuka!'),doneBox(j.downloadUrl,nama,j.message),cl);
+    bx.replaceChildren(x,el('h3','','Makasih, '+nama+'!'),doneBox(g),cl);
     try{confetti(30)}catch(e){}
-   }else{s.className='pk-st err';s.textContent=j.message||'Bukti belum bisa dibaca, coba foto yang lebih jelas ya!';go.disabled=pick.disabled=false}
-  }catch(e){s.className='pk-st err';s.textContent='Koneksi lagi kurang stabil nih. Coba kirim lagi ya!';go.disabled=pick.disabled=false}
-  finally{clearInterval(tm)}};
- bx.append(x,el('h3','','🎁 Ambil Hadiahmu'),el('p','pk-sub','Upload bukti transfer ≥ Rp10.000. Nama dan pesanmu (kalau diisi) akan tampil di aplikasi sebagai ucapan dari sahabat Pak Yood.'),nm,ms,pick,fi,pv,go,s,no);
+   }else{s.className='pk-st err';s.textContent=j.message||'Belum berhasil dikirim, coba lagi ya!';pick.disabled=false;upd()}
+  }catch(e){s.className='pk-st err';s.textContent='Koneksi lagi kurang stabil nih. Coba kirim lagi ya!';pick.disabled=false;upd()}};
+ bx.append(x,el('h3','','Masukkan namamu'),el('p','pk-sub','Isi nama, nominal, dan foto bukti transfer. Isinya tidak dicek, jadi tolong jujur ya. Namamu akan tampil di daftar kontributor.'),nm,am,qk,pvw,pick,fi,pv,go,s,no);
+ upd();
  ov.append(bx);ov.addEventListener('click',e=>{if(e.target===ov)close()});document.body.append(ov);setTimeout(()=>{try{nm.focus({preventScroll:true})}catch(e){}},60)};
 /* Escape menutup pop-up lanjutan dulu, bukan modal QRIS di belakangnya */
 document.addEventListener('keydown',e=>{const o=document.getElementById('pk-ov');if(e.key==='Escape'&&o){e.stopImmediatePropagation();o.remove()}},true);
@@ -9662,13 +9717,13 @@ document.addEventListener('keydown',e=>{const o=document.getElementById('pk-ov')
 /* ---- sisipkan ke modal QRIS yang sudah ada ---- */
 const enhance=box=>{if(box.dataset.pk)return;box.dataset.pk=1;
  const kp=box.querySelector('.kp'),kop=box.querySelector('a.kop'),kft=box.querySelector('.kft'),g=gift();
- if(g)kp.after(doneBox(g.url,g.nama));
- else{kp.after(el('div','pk-info','Traktir minimal Rp10.000 dan kamu otomatis dapat akses download PDF Cheat Sheet 16 Tenses.'));kop.after(uploadBox(box))}
+ if(g)kp.after(doneBox(g));
+ else{kp.after(el('div','pk-info','Setelah traktir, namamu bisa masuk daftar kontributor. Makin besar traktirmu, makin istimewa tampilannya: Rp10.000 ke atas kartu Premium, Rp20.000 ke atas Super Premium.'));kop.after(uploadBox(box))}
  const w=el('div','pk-wall');kft.before(w);
- loadWall().then(it=>{if(!it.length)return;w.append(el('h4','','Kata sahabat Pak Yood'));it.slice(0,4).forEach(m=>w.append(wc(m)))})};
+ loadWall().then(it=>{if(!it.length)return;w.append(el('h4','','Sahabat Pak Yood'),wallBox(it,12))})};
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.id==='kopi-ov'){const b=n.querySelector('#kopi-box');if(b)enhance(b)}}))).observe(document.body,{childList:true});
 
-/* ---- PEMICU: hasil kuis, 3 modul, streak, dinding di beranda ---- */
+/* ---- PEMICU: hasil kuis, 3 modul, streak, daftar kontributor di beranda ---- */
 const doneMods=()=>{try{return Object.values(P.stars||{}).filter(v=>v>0).length}catch(e){return 0}};
 const home=()=>{const v=V();if(!v)return;const body=v.querySelector('.mn-body')||v;
  const n=P.streak||0,d0=new Date().toLocaleDateString('en-CA'),d1=new Date(Date.now()-864e5).toLocaleDateString('en-CA');
@@ -9677,15 +9732,11 @@ const home=()=>{const v=V();if(!v)return;const body=v.querySelector('.mn-body')|
   b.onclick=()=>open(true,true);x.onclick=()=>{ls.s(SK,String(n));d.remove()};
   d.append(el('b','','Dari Pak Yood'),el('p','','Kamu sudah konsisten belajar '+n+' hari! Kalau aplikasi ini bermanfaat, boleh traktir Pak Yood es kopi biar makin semangat bikin soal baru.'),b,x);body.prepend(d)}
  loadWall().then(it=>{const v2=V();if(!it.length||v2!==v||v.querySelector('.pk-hw'))return;
-  const s=el('section','pk-hw'),h=el('div','pk-hs');s.append(el('h2','','Kata sahabat Pak Yood'),h);it.slice(0,10).forEach(m=>h.append(wc(m)));body.append(s)})};
-/* ---- kartu "Dukung Pak Yood": tambah chip hadiah + kutipan pesan terbaru ---- */
+  const s=el('section','pk-hw');s.append(el('h2','','Sahabat Pak Yood'),wallBox(it,30));body.append(s)})};
+/* ---- kartu "Dukung Pak Yood": ucapan terima kasih kalau sudah traktir ---- */
 const sup=()=>{document.querySelectorAll('.mn-sup:not([data-pk])').forEach(c=>{c.dataset.pk=1;
- const tp=c.querySelector('.tp'),g=gift();if(!tp)return;
- const chip=el('div','pk-chip'+(g?' ok':''));
- if(g){chip.append(el('em','','✅'),el('span','','Terima kasih! Hadiah Cheat Sheet 16 Tenses sudah terbuka.'));const a=el('a','','Download');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';chip.append(a)}
- else chip.append(el('em','','🎁'),el('span','','Traktir mulai Rp10.000, langsung dapat PDF Cheat Sheet 16 Tenses.'));
- tp.after(chip);
- loadWall().then(it=>{const lk=c.querySelector('.lk');if(!it.length||!lk||!c.isConnected)return;lk.before(el('div','pk-q','“'+it[0].pesan+'” — '+it[0].nama))})})};
+ const tp=c.querySelector('.tp'),g=gift();if(!tp||!g)return;
+ const ch=el('div','pk-chip ok');ch.append(el('em','','✅'),el('span','','Terima kasih'+(g.nama?', '+g.nama:'')+', sudah traktir Pak Yood.'));tp.after(ch)})};
 const after=()=>{
  try{sup()}catch(e){}
  if(S.view==='menu')home();
@@ -9695,8 +9746,8 @@ const after=()=>{
    b.onclick=()=>open(true,true);d.append(b);res.after(d);
    /* auto pop-up halus: sekali, setelah 3 modul selesai (flag M3); hormati "sembunyikan 3 hari" */
    if(!S.kind&&doneMods()>=3&&!ls.g(M3))setTimeout(()=>{if(S.view==='result'){open(true,false);if(document.getElementById('kopi-ov'))ls.s(M3,'1')}},2200)}}};
-const _r=window.render;window.render=function(){_r.apply(this,arguments);try{after()}catch(e){console.warn('traktir v2',e)}};
-}catch(e){console.warn('traktir v2 gagal',e)}})();
+const _r=window.render;window.render=function(){_r.apply(this,arguments);try{after()}catch(e){console.warn('traktir v3',e)}};
+}catch(e){console.warn('traktir v3 gagal',e)}})();
 </script>
 <style id="pk-coffee-fix">
 /* ===== FIX v1: kartu "Dukung Pak Yood" (sidebar sempit, tablet & mobile) ===== */
@@ -11163,7 +11214,7 @@ html[data-theme=dark] #kopi-box .pkm-share{border-color:rgba(255,255,255,.3)}
 (function(){try{
 /* ==== PENGATURAN: ubah teks di sini ==== */
 var CFG={
- amounts:[{v:10000,t:'Es kopi',d:'Dapat hadiah PDF'},{v:25000,t:'Kopi + camilan',d:'Nemenin begadang'},{v:50000,t:'Kopi seminggu',d:'Makasih banget!'}],
+ amounts:[{v:5000,t:'Kopi sachet',d:'Basic'},{v:10000,t:'Es kopi',d:'Premium'},{v:20000,t:'Kopi + camilan',d:'Super Premium'}],
  why:'Dana dipakai buat waktu dan tenaga bikin soal serta materi baru, biaya hosting, dan kopi biar semangat begadang. Kalau belum bisa traktir, tidak apa-apa: semua materi tetap bisa kamu pakai.',
  shareText:'Aku belajar Inggris pakai Pak Yood: gratis dan bisa dipakai offline.',
  promptGapHours:24
@@ -11173,7 +11224,7 @@ var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=
 var NS='http://www.w3.org/2000/svg';
 function toast(m){var t=document.getElementById('ux-toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3600)}
 function mods(){try{return Object.values(P.stars||{}).filter(function(v){return v>0}).length}catch(e){return 0}}
-function hasGift(){try{var g=JSON.parse(ls.g('pyd_gift')||'null');return !!(g&&g.url)}catch(e){return false}}
+function hasGift(){try{var g=JSON.parse(ls.g('pyd_gift')||'null');return !!(g&&(g.nama||g.tier||g.url))}catch(e){return false}}
 function openKopi(f,c){if(window.__kopi)window.__kopi(f,c)}
 function canPrompt(){if(Date.now()<(+ls.g('pyd_kopi_snz')||0))return false;return Date.now()-(+ls.g('pyd_kopi_pro')||0)>CFG.promptGapHours*36e5}
 function markPrompt(){ls.s('pyd_kopi_pro',String(Date.now()))}
