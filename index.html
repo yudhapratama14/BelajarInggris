@@ -11964,7 +11964,106 @@ Q("Neither Tom nor his friends ___ here.",["is","are"],1,"Subjek terdekat = frie
 ],K("SUBJECT-VERB 🔐",["Tunggal","everyone","each","news"],["Jamak","a number of","both"],["Trik","abaikan penyela","lihat subjek asli"]));
 
 try{if(typeof render==='function')render()}catch(e){}
-}catch(e){console.warn('materi-plus-v2 gagal',e)}})();
+})();}catch(e){console.warn('materi-plus-v2 gagal',e)}
+</script>
+<script id="lirik-lagu-v1">
+try{(function(){
+const Q=(q,o,a,why)=>({q,o,a,why}),T=(q,a,why)=>({t:'type',q,a:[].concat(a),why}),O=(q,w,a,why)=>({t:'order',q,w,a,why});
+const S_=(s,ex,x)=>Object.assign({s,ex:ex||[]},x||{});
+const K=(c,...b)=>({c,b:b.map(([t,...k])=>({t,k}))});
+const MS=mp=>({s:"Terakhir, ini <b>peta konsep</b> 🧠 untuk merangkum semuanya. Simpan di kepala, lalu kita uji lewat kuis!",ex:[],map:mp});
+const G="🎵 Belajar dari Lagu";
+let LI=LEVELS.findIndex(l=>l.id==='lagu');if(LI<0){LEVELS.push({id:'lagu',name:'Belajar dari Lagu',tag:'Grammar dari Lirik',emoji:'🎵',mods:[]});LI=LEVELS.length-1}
+const A=(L,n,st,qz,mp)=>{const Lv=LEVELS[LI];if(Lv.mods.some(m=>m.n===n))return;Lv.mods.push({n,g:G,steps:[...st,MS(mp)],quiz:qz,map:mp})};
+
+/* ── Pemutar YouTube: langkah yang punya field vid akan menampilkan video ── */
+const css=document.createElement('style');
+css.textContent='.vid-lirik{margin:12px 0}.vid-lirik .vbox{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}.vid-lirik iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid-lirik a{display:inline-block;margin-top:6px;font-weight:700;font-size:.9em;color:inherit;opacity:.8}';
+document.head.appendChild(css);
+const _vl=window.vLearn;
+window.vLearn=function(){_vl();
+ try{const st=mod().steps[S.step];if(!st||!st.vid||S.ex)return;const g=view.querySelector('.guide');if(!g)return;
+  g.insertAdjacentHTML('afterend','<div class="vid-lirik"><div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/'+st.vid+'?rel=0&modestbranding=1&playsinline=1" title="Dear God - Avenged Sevenfold" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://www.youtube.com/watch?v='+st.vid+'" target="_blank" rel="noopener">Tidak muncul? Buka di YouTube ↗</a></div>')}catch(e){}};
+
+/* jalur belajar untuk level lagu (tabel bab bawaan hanya mengenal 5 level lama) */
+const _po=window.pathOf;
+window.pathOf=function(li){const L=LEVELS[li];if(L&&L.id==='lagu')return[{t:'Dear God (Avenged Sevenfold)',goal:'Bisa mengenali pola grammar penting langsung dari lirik lagu.',ids:L.mods.map((_,i)=>i)}];return _po(li)};
+
+/* ── Modul 1: pemanasan + cara belajar ── */
+A(2,"Dear God: Cara Belajar dari Lagu",[
+S_("Hari ini kita belajar grammar lewat lagu <b>Dear God</b> dari Avenged Sevenfold 🎸. Putar videonya, lalu ikuti <b>3 putaran</b>: <b>(1) dengar santai</b> untuk menangkap suasana, <b>(2) berburu pola</b> memakai peta di modul-modul berikutnya, <b>(3) cek</b> tebakanmu dengan teks lirik.",[],{vid:"NFbVrlwfpWw",tip:"Teks lirik tidak ditampilkan di app ini karena dilindungi hak cipta. Buka liriknya di tab lain, lalu cocokkan dengan petunjuk baris di tabel berikutnya."}),
+S_("Kenapa lagu cocok untuk belajar grammar? Karena isinya <b>kalimat asli</b> yang dipakai penutur, dan <b>nada</b> 🎵 membantu pola itu menempel di ingatan. Ini lima pola yang kita buru, lengkap dengan lokasinya di lirik. Contohnya buatan Pak Yood.",[],{tbl:[["Pola","Modul","Contoh Pak Yood","Cari di lirikmu"],["Sapaan gaya surat","Surat & Sapaan","Dear Mom, I miss you.","awal reff"],["The only thing … is to","Permohonan","The only thing I ask is to rest.","reff, baris 1-2"],["wish + past / had","Wish","I wish I were home.","bait 1 baris 4; reff baris 6"],["when / while","Klausa Waktu","Call me when you arrive.","reff baris 3; bait 2"],["can't help but","Perasaan","I can't help but smile.","bait 1 baris 4; bait 2"]]})
+],[
+Q("Putaran pertama mendengarkan lagu sebaiknya fokus pada…",["suasana dan ide utama","menerjemahkan semua kata","menghafal seluruh lirik"],0,"Putaran 1 itu <b>gist</b>: tangkap suasana dulu, detail menyusul."),
+Q("Kata <b>homesick</b> artinya…",["rindu rumah","sakit perut","kehabisan uang"],0,"Homesick = <b>rindu rumah</b>."),
+Q("<b>Far away</b> paling dekat artinya…",["jauh","dekat","cepat"],0,"Far away = <b>jauh</b>."),
+T("Ketik bahasa Inggrisnya: berdoa (awalan p)","pray","Berdoa = <b>pray</b>."),
+O("Susun: Aku merindukan rumah.",["I","miss","home"],"I miss home","Pelaku + miss + objek.")
+],K("BELAJAR DARI LAGU",["🎧 3 putaran","dengar santai","berburu pola","cek lirik"],["🎵 Manfaat","kalimat asli","nada membantu ingat"],["🗝️ Kosakata tema","homesick","far away","pray","miss"]));
+
+/* ── Modul 2: surat & sapaan ── */
+A(2,"Dear God: Surat & Sapaan",[
+S_("Lagu bergaya surat sering dibuka dengan <b>Dear + nama + koma</b>. Itu <b>vocative</b>: cara memanggil orang yang diajak bicara. Ibarat <b>mengetuk pintu</b> 🚪 sebelum masuk ke isi pesan.",["<b>Dear Mom,</b> I miss you.","<b>Anna,</b> can you help me?","Thank you, <b>my friend</b>."],{tip:"Dear Mom, ✅ — dear mom ❌. Nama diawali kapital dan dipisah <b>koma</b>."}),
+S_("Sapaan boleh di awal, tengah, atau akhir kalimat, selalu dipisah koma. Untuk permintaan sopan, pakai <b>imperatif</b> (V1 tanpa subjek) + <b>please</b>.",["<b>Please listen</b> to me.","<b>Please help</b> me, Anna."],{tbl:[["Posisi","Contoh"],["Awal","Anna, thank you."],["Tengah","Thank you, Anna, for the gift."],["Akhir","Thank you, Anna."]]})
+],[
+Q("Penulisan yang benar:",["Dear Mom,","dear mom","Dear Mom;"],0,"Kapital di nama dan diakhiri <b>koma</b>."),
+Q("Kalimat dengan sapaan yang benar:",["Anna, come here.","Anna come, here.","Anna come here,"],0,"Nama dipisah koma dari kalimat."),
+T("Ketik: ___ listen to me. (tolong)","please","<b>Please</b> membuat permintaan terdengar sopan."),
+O("Susun: Tolong dengarkan aku.",["Please","listen","to","me"],"Please listen to me","Imperatif: V1 tanpa subjek."),
+Q("Imperatif tidak memakai…",["subjek","kata kerja","kata please"],0,"Imperatif = V1 langsung, <b>tanpa subjek</b>.")
+],K("SURAT & SAPAAN",["🚪 Vocative","Dear + nama + koma","koma di mana saja"],["🙏 Imperatif","V1 tanpa subjek","+ please"]));
+
+/* ── Modul 3: permohonan ── */
+A(2,"Dear God: Permohonan (ask, want, hope)",[
+S_("Pola paling khas di reff: <b>The only thing + S + V + is + to + V1</b> (satu-satunya yang … adalah …). Cari di reff baris 1-2! Pola kedua: <b>ask / want / need + orang + to + V1</b>, ibarat <b>menitip pesan</b> 📨.",["The only thing I <b>ask</b> is <b>to rest</b>.","All she needs is <b>to sleep</b>.","I <b>ask you to listen</b>.","She <b>wants him to stay</b>."],{tip:"Setelah ask/want/need, orangnya pakai <b>objek</b> (me, you, him, her, them), lalu <b>to + V1</b>."}),
+S_("<b>Hope</b> berbeda: tidak boleh langsung diikuti orang + to. Pakai klausa penuh, atau <b>hope to</b> untuk diri sendiri.",["I <b>hope you are</b> safe.","I <b>hope to see</b> you soon."],{tbl:[["Kata","Pola","Contoh"],["ask","ask + O + to V1","I ask her to wait."],["want","want + O + to V1","He wants me to come."],["hope","hope + klausa / hope to V1","I hope you are well."]],tip:"I hope you to come ❌ — I want you to come ✅"})
+],[
+Q("I ask him ___ the door.",["to open","open","opening"],0,"ask + O + <b>to V1</b>."),
+Q("She wants me ___ early.",["to come","come","coming"],0,"want + O + <b>to V1</b>."),
+Q("Pilih yang benar:",["I hope you are safe.","I hope you to be safe.","I hoping you safe."],0,"Hope diikuti klausa penuh."),
+T("Ketik: We need them ___ help. (to/for)","to","need + O + <b>to</b> + V1."),
+Q("The only thing I want ___ to sleep.",["is","are","does"],0,"The only thing + S + V + <b>is</b> + to V1."),
+O("Susun: Satu-satunya yang kuminta adalah istirahat.",["The","only","thing","I","ask","is","to","rest"],"The only thing I ask is to rest","Pola the only thing … is to V1."),
+O("Susun: Aku minta dia menunggu.",["I","ask","her","to","wait"],"I ask her to wait","ask + O + to V1.")
+],K("PERMOHONAN",["📨 ask/want/need","+ O + to V1"],["🌱 hope","+ klausa","hope to V1"],["⚠️ Jebakan","hope you to ❌"]));
+
+/* ── Modul 4: wish ── */
+A(2,"Dear God: Wish (Berandai-andai)",[
+S_("<b>Wish</b> dipakai untuk berandai tentang hal yang <b>tidak sesuai kenyataan sekarang</b>. Rumus: <b>wish + past</b>, mundur satu langkah seperti Conditional Type 2. Ibarat <b>memandang kota dari jendela</b> 🪟: ingin ke sana, tapi belum bisa.",["I <b>wish</b> I <b>were</b> at home. (kenyataan: tidak di rumah)","She <b>wishes</b> she <b>had</b> more time.","I <b>wish</b> I <b>could</b> fly."],{tip:"Cari di lirik: bait 1 baris 4 (wish + past) dan reff baris 6 (wish + had + V3). Setelah wish, <b>were</b> boleh untuk semua subjek; <b>was</b> juga sering dipakai. <b>I'd</b> + V3 setelah wish = I <b>had</b>."}),
+S_("Untuk <b>penyesalan masa lalu</b>, pakai <b>wish + had + V3</b>. Untuk berharap sesuatu berhenti atau berubah, pakai <b>wish + would</b>.",["I wish I <b>had called</b> you.","I wish I<b>'d listened</b>. ('d = had)","I wish it <b>would stop</b> raining."],{tbl:[["Situasi","Rumus","Contoh"],["Sekarang tak sesuai","wish + past","I wish I lived near you."],["Menyesal masa lalu","wish + had + V3","I wish I had listened."],["Ingin hal berubah","wish + would","I wish he would call."]]})
+],[
+Q("I wish I ___ taller. (kenyataan: pendek)",["were","am","will be"],0,"Wish + past: <b>were</b>."),
+Q("I wish I ___ you yesterday. (menyesal)",["had called","called","would call"],0,"Penyesalan masa lalu: <b>had + V3</b>."),
+T("Ketik bentuk past: She wishes she ___ (have) more money.","had","Wish + past: <b>had</b>."),
+Q("Pilih yang paling tepat:",["I wish I was at home now.","I wish I am at home now.","I wish I will be at home now."],0,"Wish + past (was/were), bukan present atau will."),
+O("Susun: Andai aku bisa terbang.",["I","wish","I","could","fly"],"I wish I could fly","wish + could + V1.")
+],K("WISH",["🪟 Sekarang","wish + past (were)"],["😔 Masa lalu","wish + had + V3"],["🔁 Berubah","wish + would"]));
+
+/* ── Modul 5: klausa waktu ── */
+A(2,"Dear God: Klausa Waktu (when, while, until)",[
+S_("Lagu sering menyebut <b>kapan</b> sesuatu terjadi: when, while, until. Aturan emasnya: untuk masa depan, di klausa waktu pakai <b>present</b>, bukan will. Ibarat <b>jam alarm</b> ⏰ yang cuma butuh jam, bukan ramalan.",["Call me <b>when</b> you <b>get</b> home.","I will wait <b>until</b> you <b>come</b>.","<b>While</b> I <b>am</b> away, please write to me.","<b>While</b> the city sleeps, I work."],{tip:"I will call you when I will arrive ❌ — when I <b>arrive</b> ✅"}),
+S_("Kenali kata-kata penghubung waktunya.",["Stay <b>as long as</b> you need.","Call me <b>before</b> you leave."],{tbl:[["Kata","Arti","Contoh"],["when","ketika","I smile when I hear it."],["while","sementara","Read while you wait."],["until","sampai","Stay until I return."],["before / after","sebelum / sesudah","Call before you leave."],["as long as","selama","I am fine as long as you are here."]]})
+],[
+Q("I will call you when I ___ home.",["get","will get","got"],0,"Klausa waktu masa depan: <b>present</b>."),
+Q("Wait here ___ I come back.",["until","because","but"],0,"Until = sampai."),
+T("Ketik: Do not talk ___ I am sleeping. (sementara)","while","<b>While</b> = sementara."),
+O("Susun: Hubungi aku saat kamu tiba.",["Call","me","when","you","arrive"],"Call me when you arrive","when + present."),
+Q("Pilih yang benar:",["I will stay as long as you need me.","I will stay as long as you will need me.","I will stay as long as you needed me."],0,"Klausa waktu pakai present.")
+],K("KLAUSA WAKTU",["⏰ Aturan emas","when/while/until + present"],["🔗 Kata","when","while","until","before","as long as"],["⚠️ Jebakan","when I will ❌"]));
+
+A(2,"Dear God: Can't Help But & Perasaan",[
+S_("<b>Can't help but + V1</b> = tidak bisa menahan diri untuk… Ibarat <b>refleks</b> 🤧 yang tak bisa dicegah. Padanannya: <b>can't help + V-ing</b>. Cari di bait 1 baris 4 dan bait 2.",["I can't help <b>but smile</b>.","I can't help <b>smiling</b>. (artinya sama)","She couldn't help <b>but cry</b>."],{tip:"Setelah <b>but</b>: V1 polos. Setelah <b>help</b> langsung: V-ing."}),
+S_("Kata kerja perasaan seperti <b>miss</b> boleh dipakai di <b>continuous</b> untuk perasaan yang sedang dirasakan saat ini, terutama dengan kata <b>again</b>.",["I am <b>missing</b> you right now.","He is <b>feeling</b> lonely tonight."],{tbl:[["Pola","Rumus","Contoh"],["Refleks","can't help but + V1","I can't help but laugh."],["Refleks","can't help + V-ing","I can't help laughing."],["Perasaan saat ini","am/is/are + V-ing","I am missing home."]]})
+],[
+Q("I can't help but ___ when I see it.",["smile","smiling","to smile"],0,"Setelah but: <b>V1 polos</b>."),
+Q("I can't help ___ when I hear it.",["laughing","laugh","to laugh"],0,"Setelah help langsung: <b>V-ing</b>."),
+T("Ketik: She couldn't help but ___ (cry).","cry","can't/couldn't help but + <b>V1</b>."),
+O("Susun: Aku tak bisa menahan senyum.",["I","can't","help","but","smile"],"I can't help but smile","can't help but + V1."),
+Q("Perasaan yang sedang terasa sekarang:",["I am missing you.","I miss you now am.","I missing you."],0,"am + V-ing untuk perasaan saat ini.")
+],K("CAN'T HELP BUT",["🤧 Refleks","can't help but + V1","can't help + V-ing"],["💭 Perasaan","am/is/are + V-ing"]));
+
+try{if(typeof render==='function')render()}catch(e){}
+})();}catch(e){console.warn('lirik-lagu-v1 gagal',e)}
 </script>
 </body>
 </html>
