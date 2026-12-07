@@ -2761,6 +2761,245 @@ Q(`Sinyal LAMPU HIJAU:`,`Dia senyum dan nanya balik`,[`Dia jawab satu kata`,`Dia
 map:mp,fc:1,
 game:{e:`🏸`,t:`PDKT Sopan`,sc:[[`🧑`,`👧`,`Lo ketemu cewek yang sekelas di perpustakaan. Buka obrolan.|Pilih kalimat.`,[`Hey, how's your day going?`,`Give me your number.`,`You're mine.`],0,`💬`,`hop`,`Santai dan ramah.`],[`🧑`,`☕`,`Obrolannya lancar. Ajak ngopi.|Pilih kalimat.`,[`Would you like to grab a coffee sometime?`,`You have to come with me.`,`I will wait outside your house.`],0,`☕`,`wiggle`,`Memberi dia pilihan.`],[`🧑`,`🙂`,`Dia bilang "Sorry, I'm not interested."|Pilih respons.`,[`No problem, thanks for being honest.`,`Why? Tell me now!`,`You'll regret this.`],0,`🤝`,`slide`,`Dewasa: terima dan mundur.`]]}});
 }catch(e){console.warn('materi-v92 gagal',e)}})();}catch(e){console.warn("blok gagal",e)}
+try{/* v94: 7 modul pola grammar dari analisis lirik lagu (semua contoh karangan sendiri, bukan kutipan lirik) */
+(function(){try{
+const MS=mp=>({s:`Terakhir, ini <b>peta konsep</b> 🧠 untuk merangkum semuanya. Simpan di kepala, lalu kita uji lewat kuis!`,ex:[],map:mp});
+const Q=(q,c,w,why,i)=>{const o=w.slice(),k=i%(w.length+1);o.splice(k,0,c);return{t:'mc',q,o,a:k,why}};
+const T=(q,a,why)=>({t:'type',q,a:[].concat(a),why});
+const O=(q,w,a,why)=>({t:'order',q,w,a,why});
+const S=(s,ex,x)=>Object.assign({s,ex:ex||[]},x||{});
+const K=(c,...b)=>({c,b:b.map(([t,...k])=>({t,k}))});
+const A=(n,st,qz,mp,fc)=>{const L=(window.__V94=window.__V94||[]);if(L.some(m=>m.n===n))return;const m={n,g:`🎵 Belajar dari Lagu`,steps:[...st,MS(mp)],quiz:qz,map:mp,_nw:1};if(fc)m.fc=1;L.push(m)};
+
+A(`Relative Clauses: Contact Clause (Tanpa who/that)`,[
+S(`<b>Contact clause</b> = relative clause yang kata penghubungnya <b>dilepas</b> 🪝. Kalau kait (that / who / which) boleh dicopot, kalimat jadi lebih ringkas dan lebih natural, khas lagu dan obrolan.`,[`The book <b>(that)</b> I read was long. → The book I read was long.`,`The girl <b>(whom)</b> I met is kind. → The girl I met is kind.`,`The times <b>(that)</b> I've had were great. → The times I've had were great.`]),
+S(`Aturan emasnya: kait boleh dibuang <b>hanya kalau ia berperan sebagai objek</b>, yaitu setelah kait langsung muncul <b>subjek baru</b> (I, she, we, they). Kalau kait itu sendiri subjek (langsung diikuti kata kerja), wajib dipertahankan.`,[],{tbl:[[`Setelah kait ada…`,`Boleh dibuang?`,`Contoh`],[`subjek baru (I, she, we)`,`✅ boleh`,`The song (that) we like is old.`],[`kata kerja langsung`,`❌ wajib`,`The man who lives here is kind.`]],tip:`Tes cepat: setelah kait, apakah ada <b>subjek baru</b>? Kalau ya, kait boleh dilepas.`})],
+[Q(`Kait mana yang BOLEH dibuang?`,`The film (that) we watched was long.`,[`The girl (who) lives next door is shy.`,`The dog (which) barks all night is mine.`],`Setelah that ada subjek baru <b>we</b>, jadi that = objek dan boleh dibuang.`,1),
+Q(`Pilih kalimat yang benar:`,`The friend I trust lives far away.`,[`The friend trust me lives far away.`,`The friend who trust I lives far away.`],`Contact clause: noun + subjek + kata kerja (<b>I trust</b>).`,0),
+T(`Ketik kata yang dibuang (that/who/which): The movie (___) I saw was great.`,[`that`,`which`],`Benda sebagai objek: <b>that / which</b> boleh dibuang.`),
+Q(`Pada "The words you spoke stayed with me", kata sambung yang dibuang adalah…`,`that`,[`who`,`whose`],`Words = benda, jadi <b>that</b> (atau which).`,2),
+O(`Susun: "Buku yang kubaca sangat bagus."`,[`The`,`book`,`I`,`read`,`was`,`great`],`The book I read was great`,`Noun + subjek + verb, tanpa that.`)],
+K(`CONTACT CLAUSE`,[`🪝 Ide`,`kait (that/who/which) dilepas`],[`✅ Boleh`,`kait = objek`,`ada subjek baru setelahnya`],[`❌ Wajib`,`kait = subjek`,`langsung + verb`],[`Contoh`,`The book I read`,`The times I've had`]));
+
+A(`There Is: Nothing & No One (Negatif Tanpa Not)`,[
+S(`Inggris hanya mengizinkan <b>satu negatif per klausa</b> 🛑. Kata <b>nothing, no one, nobody, nowhere, never</b> sudah membawa arti "tidak", jadi jangan ditambah <b>not</b> lagi.`,[`✅ There is <b>nothing</b> here.`,`✅ There <b>isn't anything</b> here. (sama artinya)`,`❌ There isn't nothing here.`]),
+S(`Pilih salah satu cara: pakai kata negatif <b>atau</b> pakai not + kata "any".`,[`I have <b>nothing</b> to say. = I <b>don't</b> have <b>anything</b> to say.`,`There's <b>no one</b> left. = There <b>isn't anyone</b> left.`],{tbl:[[`Kata negatif`,`Padanan dengan not`],[`nothing`,`not … anything`],[`no one / nobody`,`not … anyone / anybody`],[`nowhere`,`not … anywhere`],[`never`,`not … ever`]],tip:`Negatif ganda gaya Indonesia ("nggak ada apa-apa") sering muncul di lagu informal, tapi di ujian dianggap salah.`})],
+[Q(`Pilih kalimat yang benar:`,`There is no one at home.`,[`There isn't no one at home.`,`There is not no one at home.`],`Satu negatif cukup: <b>no one</b>.`,0),
+Q(`There isn't ___ in the fridge.`,`anything`,[`nothing`,`no one`],`Sudah ada isn't, jadi pakai <b>anything</b>.`,2),
+T(`Ketik: There isn't ___ left in the box. (apa pun)`,`anything`,`Not + <b>anything</b>.`),
+Q(`I don't know ___ at this party. (siapa pun)`,`anyone`,[`no one`,`nobody`],`Sudah ada don't, jadi <b>anyone</b>.`,1),
+O(`Susun: "Tidak ada seorang pun di sini."`,[`There`,`is`,`no`,`one`,`here`],`There is no one here`,`There is + no one.`)],
+K(`NEGATIF TUNGGAL`,[`🛑 Aturan`,`satu negatif per klausa`],[`Cara 1`,`There is nothing`,`There is no one`],[`Cara 2`,`There isn't anything`,`There isn't anyone`],[`❌`,`isn't nothing`]));
+
+A(`Kontraksi 'd: Would atau Had?`,[
+S(`<b>'d</b> punya dua identitas 🎭: bisa <b>would</b>, bisa <b>had</b>. Jangan tebak, lihat <b>kata sesudahnya</b> seperti detektif 🕵️.`,[`I'd <b>go</b> = I <b>would</b> go (V1 polos)`,`I'd <b>gone</b> = I <b>had</b> gone (V3)`,`I'd love to see you. (would)`,`I wish I'd stayed. (had)`],{tbl:[[`'d + …`,`Artinya`,`Contoh`],[`V1 polos`,`would`,`She'd help us.`],[`V3`,`had`,`She'd helped us.`],[`better`,`had`,`You'd better go.`]]}),
+S(`Setelah <b>wish</b> yang menyesali masa lalu, bentuknya selalu <b>had + V3</b>. Jadi <b>I wish I'd + V3</b> = had, bukan would.`,[`I wish I'd <b>known</b>. (= I had known)`],{tip:`Pegangan: <b>'d + V1 = would</b>, <b>'d + V3 = had</b>. Pengecualian: <b>'d better</b> = had better.`})],
+[Q(`"I'd stayed longer." Maksud 'd?`,`had`,[`would`,`did`],`Setelah 'd ada V3 (stayed): <b>had</b>.`,1),
+Q(`"She'd love to come." Maksud 'd?`,`would`,[`had`,`did`],`Setelah 'd ada V1 (love): <b>would</b>.`,0),
+Q(`I wish I'd listened. = I wish I ___ listened.`,`had`,[`would`,`did`],`Setelah wish untuk masa lalu: <b>had + V3</b>.`,2),
+T(`Ketik: He'd gone home. → He ___ gone home.`,`had`,`Gone = V3, jadi <b>had</b>.`),
+Q(`"You'd better hurry." Maksud 'd?`,`had`,[`would`,`did`],`<b>had better</b> = sebaiknya.`,1)],
+K(`'D = WOULD / HAD`,[`🎭 would`,`'d + V1`,`I'd love to`],[`🎭 had`,`'d + V3`,`I'd stayed`],[`⚠️`,`wish I'd + V3 = had`,`'d better = had`]));
+
+A(`Would Love To & Will Have To`,[
+S(`<b>would love to + V1</b> = ingin sekali (sopan dan hangat). <b>will have to + V1</b> = nanti terpaksa / harus. Dua-duanya diikuti <b>to + V1</b>.`,[`I'd <b>love to</b> see you again. (ingin sekali)`,`I <b>will have to</b> leave early. (nanti harus)`],{tbl:[[`Bentuk`,`Arti`,`Contoh`],[`have to`,`harus (sekarang)`,`I have to go.`],[`will have to`,`nanti harus`,`I will have to go.`],[`had to`,`dulu harus`,`I had to go.`],[`don't have to`,`tidak wajib`,`I don't have to go.`]]}),
+S(`Jebakan: <b>will have + V3</b> (Future Perfect, sudah selesai) berbeda dari <b>will have to + V1</b> (nanti terpaksa). Bedanya cuma kata <b>to</b>.`,[`By noon I <b>will have finished</b>. (sudah selesai)`,`Tomorrow I <b>will have to finish</b>. (terpaksa)`],{tip:`Ada <b>to + V1</b> = kewajiban. Ada <b>V3</b> = sudah selesai.`})],
+[Q(`Tomorrow I ___ finish the report. (terpaksa)`,`will have to`,[`will have`,`will has to`],`Kewajiban di masa depan: <b>will have to + V1</b>.`,1),
+Q(`I'd love ___ meet your family.`,`to`,[`meeting`,`for`],`would love <b>to</b> + V1.`,0),
+T(`Ketik: She will have to ___ (work) late tonight.`,`work`,`Setelah to: V1 polos.`),
+Q(`By Friday, I ___ finished the project. (sudah selesai)`,`will have`,[`will have to`,`will has`],`Future Perfect: <b>will have + V3</b>.`,2),
+O(`Susun: "Kita nanti harus pergi."`,[`We`,`will`,`have`,`to`,`go`],`We will have to go`,`will have to + V1.`)],
+K(`WOULD LOVE / WILL HAVE TO`,[`💛 would love to`,`+ V1`,`ingin sekali`],[`📅 will have to`,`+ V1`,`nanti terpaksa`],[`⚠️`,`will have + V3`,`= sudah selesai`]));
+
+A(`Participle Clause: V-ing di Awal Kalimat`,[
+S(`<b>Participle clause</b> menyingkat dua kalimat jadi satu pakai <b>V-ing</b> 🚃, asalkan <b>pelakunya sama</b>. Hasilnya terdengar ringkas dan puitis.`,[`She walked home and she thought about him.`,`→ She walked home, <b>thinking</b> about him.`,`→ <b>Walking</b> home, she thought about him.`]),
+S(`Untuk negatif, taruh <b>not / never</b> di depan V-ing. Dan awas jebakan: kalau pelaku V-ing berbeda dengan subjek utama, kalimatnya salah ("dangling").`,[`<b>Not knowing</b> the way, he asked a stranger.`,`<b>Never finding</b> what she wanted, she kept looking.`,`❌ Walking home, the rain started. (yang jalan bukan hujan)`],{tip:`Tanya dulu: <b>siapa yang V-ing?</b> Harus orang yang sama dengan subjek klausa utama.`})],
+[Q(`___ the way, he asked a stranger. (tidak tahu)`,`Not knowing`,[`Knowing not`,`Not know`],`Negatif: <b>not + V-ing</b>.`,0),
+Q(`Pilih kalimat yang benar:`,`Walking home, I saw a cat.`,[`Walking home, the cat saw me.`,`Walking home, a cat ran past me.`],`Yang berjalan harus pelaku utama: <b>I</b>.`,2),
+T(`Ketik: ___ (feel) tired, she went to bed early.`,`feeling`,`V-ing: <b>feeling</b>.`),
+Q(`Syarat utama participle clause:`,`Pelaku kedua bagian kalimat sama`,[`Harus ada kata and`,`Harus pakai will`],`Pelaku V-ing = pelaku klausa utama.`,1),
+O(`Susun: "Tidak tahu harus berbuat apa, dia diam."`,[`Not`,`knowing`,`what`,`to`,`do`,`he`,`stayed`,`quiet`],`Not knowing what to do he stayed quiet`,`Not + V-ing di depan.`)],
+K(`PARTICIPLE CLAUSE`,[`🚃 Rumus`,`V-ing, S + V`,`Not / Never + V-ing`],[`✅ Syarat`,`pelaku sama`],[`❌ Dangling`,`Walking home, the rain…`]));
+
+A(`Phrasal Verbs: Give In, Fade Away & Kawan-kawan`,[
+S(`Phrasal verb = kata kerja + <b>kancing</b> 🧥 yang artinya berubah. Delapan yang sering muncul di lagu dan film:`,[],{tbl:[[`Phrasal verb`,`Arti`,`Contoh`],[`give in`,`mengalah / menyerah pada godaan`,`I gave in and ate the cake.`],[`give up`,`berhenti mencoba`,`Don't give up!`],[`fade away`,`perlahan hilang`,`The sound faded away.`],[`hold on`,`bertahan / tunggu`,`Hold on, I'm coming.`],[`go on`,`lanjut`,`Please go on.`],[`move on`,`melangkah maju`,`It's time to move on.`],[`let go (of)`,`melepaskan`,`Let go of the past.`],[`come back`,`kembali`,`Come back soon.`]]}),
+S(`<b>give in</b> vs <b>give up</b> sering tertukar. <b>Give in</b> = kalah pada tekanan atau godaan (biasanya <b>give in to</b>). <b>Give up</b> = berhenti berusaha.`,[`He <b>gave in to</b> the pressure.`,`She never <b>gave up</b> on her dream.`],{tip:`Ingat: <b>in</b> = masuk ke tekanan, <b>up</b> = angkat tangan dari usaha.`})],
+[Q(`I tried to resist, but finally I ___ and ate the cake.`,`gave in`,[`gave off`,`gave away`],`Kalah pada godaan: <b>give in</b>.`,1),
+Q(`Hope began to ___ as the days passed. (perlahan hilang)`,`fade away`,[`fade up`,`fade on`],`<b>Fade away</b> = hilang perlahan.`,0),
+T(`Ketik: Please hold ___ for a moment. (tunggu)`,`on`,`<b>Hold on</b> = tunggu sebentar.`),
+Q(`She stopped trying completely. She ___.`,`gave up`,[`gave in`,`gave out`],`Berhenti berusaha: <b>give up</b>.`,2),
+O(`Susun: "Aku harus melangkah maju."`,[`I`,`must`,`move`,`on`],`I must move on`,`move on = melangkah maju.`)],
+K(`PHRASAL VERBS LAGU`,[`🧥 give`,`give in = mengalah`,`give up = berhenti`],[`🌫️ fade away`,`perlahan hilang`],[`✋ hold on`,`bertahan / tunggu`],[`➡️ move on`,`let go`,`come back`]),1);
+
+A(`When & While: Present untuk Masa Depan`,[
+S(`Setelah <b>when, while, before, after, until, as soon as</b> yang membahas masa depan, pakai <b>Present</b>, bukan will 🌀. Kata waktu itu "menyedot" will keluar dari klausanya.`,[`I will call you <b>when I arrive</b>. ✅`,`❌ when I <b>will</b> arrive`,`Wait here <b>until she comes</b>.`]),
+S(`<b>While</b> = selama sebuah proses berjalan. <b>When</b> = ketika satu momen terjadi. Keduanya tetap pakai present untuk kebiasaan maupun masa depan.`,[`<b>While</b> the city sleeps, I work.`,`<b>When</b> the shops close, I go home.`,`<b>As soon as</b> he arrives, we will start.`],{tip:`Ada kata waktu + masa depan? Klausa kata waktunya pakai <b>present</b>, klausa utamanya yang pakai will.`})],
+[Q(`I will text you when I ___ home.`,`get`,[`will get`,`got`],`Setelah when: <b>present</b>.`,1),
+Q(`Wait here until she ___.`,`comes`,[`will come`,`came`],`Setelah until: <b>present</b> (she comes).`,0),
+T(`Ketik: As soon as he ___ (arrive), we will start.`,`arrives`,`Present + akhiran -s: <b>arrives</b>.`),
+Q(`Pilih kalimat yang benar:`,`When it rains, we will stay in.`,[`When it will rain, we will stay in.`,`When it rained, we will stay in.`],`Klausa waktu present, klausa utama will.`,2),
+O(`Susun: "Aku akan menelepon begitu aku tiba."`,[`I`,`will`,`call`,`you`,`as`,`soon`,`as`,`I`,`arrive`],`I will call you as soon as I arrive`,`as soon as + present.`)],
+K(`WHEN / WHILE`,[`🌀 Aturan`,`kata waktu + present`,`klausa utama = will`],[`Kata waktu`,`when`,`while`,`until`,`as soon as`],[`❌`,`when I will arrive`]));
+}catch(e){console.warn('materi-v94 gagal',e)}})();}catch(e){console.warn("blok gagal",e)}
+try{/* v95: 8 modul Idiom & Slang (semua contoh karangan sendiri) */
+(function(){try{
+const L=LEVELS[2];if(!L)return;const G=`📖 Vocabulary`;
+const MS=mp=>({s:`Terakhir, ini <b>peta konsep</b> 🧠 untuk merangkum semuanya. Simpan di kepala, lalu kita uji lewat kuis!`,ex:[],map:mp});
+const W=(n,intro,rows,mem,tip)=>{if(L.mods.some(m=>m.n===n))return;
+ const ar=rows.map(r=>r[1]);
+ const quiz=rows.slice(0,5).map((r,i)=>{const w=ar.filter((_,j)=>j!==i);const o=[w[i%w.length],w[(i+2)%w.length]];const k=i%3;o.splice(k,0,r[1]);return{t:'mc',q:`Arti "${r[0]}":`,o,a:k,why:`<b>${r[0]}</b> = ${r[1]}.<br>Contoh: ${r[2]}`}});
+ rows.slice(0,2).forEach(r=>{const re=new RegExp(r[3],'i');if(re.test(r[0]))quiz.push({t:'type',q:`Lengkapi: ${r[0].replace(re,'___')} (${r[1]})`,a:[r[3].toLowerCase()],why:`<b>${r[0]}</b> = ${r[1]}.`})});
+ const mp={c:n.toUpperCase().slice(0,26),b:[{t:'📌 Isi',k:rows.slice(0,3).map(r=>r[0])},{t:'📌 Lanjut',k:rows.slice(3).map(r=>r[0])}]};
+ const st=[{s:intro,ex:[],tbl:[[`Ungkapan`,`Arti`,`Contoh`],...rows.map(r=>[r[0],r[1],r[2]])]},{s:mem,ex:rows.slice(0,3).map(r=>r[2]),tip},MS(mp)];
+ L.mods.push({n,g:G,steps:st,quiz,map:mp,fc:1,_nw:1})};
+
+W(`Idiom: Perasaan & Emosi`,`Idiom itu <b>kode rahasia</b> 🔐: arti kata per kata sering absurd, jadi hafalkan sebagai satu paket. Ini enam idiom tentang <b>perasaan</b>.`,[
+[`over the moon`,`senang sekali`,`I was over the moon when I passed the exam.`,`moon`],[`feel blue`,`merasa sedih`,`She feels blue after moving to a new city.`,`blue`],[`butterflies in my stomach`,`gugup, deg-degan`,`I had butterflies in my stomach before the speech.`,`butterflies`],[`get cold feet`,`tiba-tiba ragu melangkah`,`He got cold feet before signing the contract.`,`cold`],[`on edge`,`tegang, gelisah`,`Everyone is on edge before the results.`,`edge`],[`hit rock bottom`,`sampai titik terendah`,`After losing his job, he hit rock bottom.`,`rock`]],
+`Bayangkan <b>gambarnya</b>: melompat sampai bulan 🌙, kupu-kupu beterbangan di perut 🦋, kaki dingin membeku 🥶. Gambar lucu lebih nempel daripada terjemahan.`,`Idiom tidak boleh diubah katanya: "over the sun" ❌.`);
+
+W(`Idiom: Uang & Pekerjaan`,`Enam idiom yang sering muncul di <b>kantor</b> dan <b>obrolan soal uang</b> 💼.`,[
+[`break the bank`,`terlalu mahal, menguras tabungan`,`This phone won't break the bank.`,`bank`],[`make ends meet`,`cukup-cukupan memenuhi kebutuhan`,`Many families struggle to make ends meet.`,`ends`],[`nine-to-five`,`kerja kantoran jam reguler`,`He is tired of his nine-to-five job.`,`nine`],[`call it a day`,`sudahi kerja hari ini`,`It's late, so let's call it a day.`,`day`],[`back to square one`,`mulai lagi dari awal`,`The file was deleted, so we are back to square one.`,`square`],[`pay through the nose`,`bayar kemahalan`,`We paid through the nose for those tickets.`,`nose`]],
+`Ingat jalurnya 🛤️: <b>gaji</b> (make ends meet) → <b>jam kerja</b> (nine-to-five) → <b>pulang</b> (call it a day).`,`Hati-hati: "break the bank" dipakai terutama di kalimat negatif: <b>won't</b> break the bank = tidak bikin bangkrut.`);
+
+W(`Idiom: Hewan`,`Bahasa Inggris suka meminjam <b>hewan</b> 🐾 untuk menggambarkan sifat dan situasi.`,[
+[`let the cat out of the bag`,`membocorkan rahasia`,`Don't let the cat out of the bag about the party.`,`cat`],[`kill two birds with one stone`,`sekali jalan dua hal beres`,`Walking to work kills two birds with one stone: exercise and saving money.`,`birds`],[`the elephant in the room`,`masalah besar yang dihindari`,`Money was the elephant in the room.`,`elephant`],[`early bird`,`orang yang bangun / datang awal`,`My mom is an early bird.`,`bird`],[`black sheep`,`anggota yang beda sendiri`,`He is the black sheep of the family.`,`sheep`],[`like a fish out of water`,`canggung di lingkungan baru`,`I felt like a fish out of water at the party.`,`fish`]],
+`Satu hewan, satu gambar: kucing lolos dari karung 🐈, dua burung kena satu batu 🪨, gajah di ruang tamu 🐘. Cerita visual membantu ingatan.`,`Kata <b>kill</b> di sini kiasan saja, bukan membunuh sungguhan.`);
+
+W(`Idiom: Waktu & Kesempatan`,`Enam idiom tentang <b>waktu</b> ⏰ dan <b>persiapan</b>.`,[
+[`in the nick of time`,`tepat waktu, nyaris terlambat`,`We arrived in the nick of time.`,`nick`],[`time flies`,`waktu terasa cepat`,`Time flies when you are having fun.`,`flies`],[`better late than never`,`terlambat lebih baik daripada tidak`,`You came late, but better late than never.`,`late`],[`around the clock`,`24 jam non-stop`,`The nurses work around the clock.`,`clock`],[`save for a rainy day`,`menabung untuk masa sulit`,`I save money for a rainy day.`,`rainy`],[`the last straw`,`pemicu terakhir yang bikin sabar habis`,`Being late again was the last straw.`,`straw`]],
+`Kelompokkan: <b>cepat</b> (nick of time, time flies), <b>terus-menerus</b> (around the clock), <b>persiapan</b> (rainy day), <b>batas sabar</b> (last straw).`,`Pasangan akrab: <b>time flies</b> sering diikuti <b>when you're having fun</b>.`);
+
+W(`Idiom: Komunikasi`,`Enam idiom tentang <b>cara berbicara</b> 🗣️, sering muncul di rapat dan email.`,[
+[`beat around the bush`,`bertele-tele`,`Stop beating around the bush and tell me.`,`bush`],[`get to the point`,`langsung ke inti`,`Please get to the point.`,`point`],[`speak your mind`,`mengutarakan pendapat jujur`,`Don't be afraid to speak your mind.`,`mind`],[`bite your tongue`,`menahan diri tidak bicara`,`I had to bite my tongue during the argument.`,`tongue`],[`read between the lines`,`menangkap makna tersirat`,`Read between the lines of his email.`,`lines`],[`on the same page`,`sepaham`,`Let's make sure we are on the same page.`,`page`]],
+`Pasangan lawan: <b>beat around the bush</b> ↔ <b>get to the point</b>; <b>speak your mind</b> ↔ <b>bite your tongue</b>.`,`Di kantor, <b>on the same page</b> sangat sering dipakai untuk memastikan semua paham.`);
+
+W(`Slang: Gen Z & Medsos`,`<b>Slang</b> = bahasa santai 😎. Ini yang sering muncul di <b>TikTok, Instagram, dan chat</b>. Pakai untuk teman sebaya, bukan untuk email resmi.`,[
+[`no cap`,`serius, nggak bohong`,`That concert was amazing, no cap.`,`cap`],[`lowkey`,`diam-diam, agak`,`I lowkey love this song.`,`lowkey`],[`sus`,`mencurigakan`,`That message looks sus.`,`sus`],[`slay`,`tampil keren banget`,`You totally slayed that presentation!`,`slay`],[`FOMO`,`takut ketinggalan`,`I joined the trip because of FOMO.`,`fomo`],[`GOAT`,`yang terhebat sepanjang masa`,`My grandma is the GOAT at cooking.`,`goat`],[`vibe`,`suasana, aura`,`This cafe has a really good vibe.`,`vibe`]],
+`Slang cepat basi ⏳. Kenali artinya supaya paham saat mendengar, tapi pakai seperlunya.`,`Kaos oblong untuk teman, jas untuk bos: <b>slang</b> tidak untuk wawancara kerja.`);
+
+W(`Slang: Nongkrong & Makan`,`Slang untuk <b>nongkrong</b> ☕ dan <b>ngajak makan</b> 🍜 yang sering muncul di serial dan obrolan teman.`,[
+[`hang out`,`nongkrong`,`Let's hang out this weekend.`,`hang`],[`grab a bite`,`makan sebentar`,`Want to grab a bite after class?`,`bite`],[`hangry`,`lapar sampai marah-marah`,`Sorry, I'm hangry. Feed me first.`,`hangry`],[`I'm down`,`aku ikut, setuju`,`Movie tonight? I'm down.`,`down`],[`my treat`,`aku yang traktir`,`Dinner is my treat.`,`treat`],[`crash`,`numpang tidur`,`Can I crash at your place tonight?`,`crash`],[`hit me up`,`hubungi aku`,`Hit me up when you arrive.`,`hit`]],
+`Rangkai satu hari: <b>hit me up</b> → <b>hang out</b> → <b>grab a bite</b> (<b>my treat</b>!) → <b>crash</b> di rumah teman.`,`<b>hangry</b> = hungry + angry. Banyak slang lahir dari <b>gabungan dua kata</b>.`);
+
+W(`Slang: Inggris Inggris vs Amerika`,`Satu bahasa, dua <b>logat kosakata</b> 🇬🇧🇺🇸. Kata yang sama beda arti di Inggris (UK) dan Amerika (US).`,[
+[`mate (UK)`,`teman, bro`,`Cheers, mate!`,`mate`],[`knackered (UK)`,`capek banget`,`I'm absolutely knackered after work.`,`knackered`],[`gutted (UK)`,`kecewa berat`,`He was gutted about the result.`,`gutted`],[`lift (UK)`,`elevator (US)`,`The lift is broken again.`,`lift`],[`biscuit (UK)`,`cookie (US)`,`She dipped a biscuit in her tea.`,`biscuit`],[`bloke (UK)`,`pria, cowok`,`He is a really nice bloke.`,`bloke`]],
+`Dua versi tidak ada yang salah. Pilih satu gaya dan konsisten dalam satu tulisan (ujian biasanya menerima keduanya).`,`Jebakan: <b>biscuit</b> di US itu roti lembut, sedangkan di UK itu kue kering.`);
+}catch(e){console.warn('materi-v95 gagal',e)}})();}catch(e){console.warn("blok gagal",e)}
+try{/* v96: 10 modul Idiom & Slang lanjutan (contoh karangan sendiri) */
+(function(){try{
+const L=LEVELS[2];if(!L)return;const G=`📖 Vocabulary`;
+const MS=mp=>({s:`Terakhir, ini <b>peta konsep</b> 🧠 untuk merangkum semuanya. Simpan di kepala, lalu kita uji lewat kuis!`,ex:[],map:mp});
+const W=(n,intro,rows,mem,tip)=>{if(L.mods.some(m=>m.n===n))return;const ar=rows.map(r=>r[1]);
+ const quiz=rows.slice(0,6).map((r,i)=>{const w=ar.filter((_,j)=>j!==i);const o=[w[i%w.length],w[(i+3)%w.length]];const k=i%3;o.splice(k,0,r[1]);return{t:'mc',q:`Arti "${r[0]}":`,o,a:k,why:`<b>${r[0]}</b> = ${r[1]}.<br>Contoh: ${r[2]}`}});
+ rows.slice(0,3).forEach(r=>{const re=new RegExp(r[3],'i');if(re.test(r[0]))quiz.push({t:'type',q:`Lengkapi: ${r[0].replace(re,'___')} (${r[1]})`,a:[r[3].toLowerCase()],why:`<b>${r[0]}</b> = ${r[1]}.`})});
+ const mp={c:n.toUpperCase().slice(0,26),b:[{t:'📌 Bagian 1',k:rows.slice(0,4).map(r=>r[0])},{t:'📌 Bagian 2',k:rows.slice(4).map(r=>r[0])}]};
+ L.mods.push({n,g:G,steps:[{s:intro,ex:[],tbl:[[`Ungkapan`,`Arti`,`Contoh`],...rows.map(r=>[r[0],r[1],r[2]])]},{s:mem,ex:rows.slice(0,3).map(r=>r[2]),tip},MS(mp)],quiz,map:mp,fc:1,_nw:1})};
+
+W(`Idiom: Makanan`,`Dapur penuh kiasan 🍳. Delapan idiom bertema <b>makanan</b>.`,[
+[`bread and butter`,`sumber penghasilan utama`,`Teaching is her bread and butter.`,`butter`],[`cool as a cucumber`,`tenang sekali`,`He stayed cool as a cucumber during the interview.`,`cucumber`],[`full of beans`,`penuh energi`,`The kids are full of beans today.`,`beans`],[`in a nutshell`,`singkatnya`,`In a nutshell, we need more time.`,`nutshell`],[`bring home the bacon`,`mencari nafkah`,`He brings home the bacon for the family.`,`bacon`],[`cry over spilled milk`,`menyesali yang sudah terjadi`,`It's done, so don't cry over spilled milk.`,`milk`],[`a hard nut to crack`,`sulit dipecahkan / ditaklukkan`,`This problem is a hard nut to crack.`,`nut`],[`the apple of my eye`,`orang yang paling disayangi`,`Her daughter is the apple of her eye.`,`apple`]],
+`Visualkan: orang tenang di antara timun 🥒, anak penuh kacang meloncat-loncat, susu tumpah yang tak perlu ditangisi 🥛.`,`Kata makanannya tidak boleh diganti: "cool as a carrot" ❌.`);
+
+W(`Idiom: Anggota Tubuh`,`Tubuh kita ikut bicara 🙌. Delapan idiom bertema <b>tubuh</b>.`,[
+[`keep an eye on`,`mengawasi`,`Please keep an eye on my bag.`,`eye`],[`lend a hand`,`membantu`,`Can you lend a hand with the boxes?`,`hand`],[`pull someone's leg`,`bercanda, mengerjai`,`Relax, I'm just pulling your leg.`,`leg`],[`give the cold shoulder`,`mengabaikan dengan dingin`,`She gave me the cold shoulder after the fight.`,`shoulder`],[`head over heels`,`jatuh cinta berat`,`He is head over heels for her.`,`heels`],[`break a leg`,`semoga sukses (untuk penampil)`,`Break a leg at your show tonight!`,`leg`],[`keep your chin up`,`tetap semangat`,`Keep your chin up, things will improve.`,`chin`],[`all ears`,`siap mendengarkan`,`Tell me everything, I'm all ears.`,`ears`]],
+`Pasangan tindakan: <b>eye</b> (mengawasi), <b>hand</b> (membantu), <b>shoulder</b> (mengabaikan), <b>ears</b> (mendengar).`,`<b>Break a leg</b> berarti semoga sukses, bukan doa buruk. Jangan ucapkan "good luck" di teater.`);
+
+W(`Idiom: Warna`,`Warna membawa makna tersembunyi 🎨. Tujuh idiom bertema <b>warna</b>.`,[
+[`out of the blue`,`tiba-tiba, tak terduga`,`She called me out of the blue.`,`blue`],[`green with envy`,`iri sekali`,`He was green with envy at her new car.`,`green`],[`red tape`,`birokrasi berbelit`,`Opening a business means a lot of red tape.`,`tape`],[`white lie`,`bohong kecil yang tak berbahaya`,`I told a white lie to spare her feelings.`,`white`],[`black and white`,`jelas, tidak abu-abu`,`The rules are black and white.`,`black`],[`caught red-handed`,`tertangkap basah`,`The thief was caught red-handed.`,`red`],[`see red`,`marah besar`,`I saw red when he lied to me.`,`red`]],
+`Peta warna: biru = kejutan, hijau = iri, merah = marah / tertangkap, putih = bohong kecil, hitam-putih = jelas.`,`Warna di idiom bukan arti harfiah: <b>white lie</b> bukan bohong berwarna putih.`);
+
+W(`Idiom: Cuaca & Alam`,`Langit dan alam jadi kiasan ⛅. Delapan idiom bertema <b>cuaca</b>.`,[
+[`raining cats and dogs`,`hujan sangat deras`,`It's raining cats and dogs outside.`,`cats`],[`a storm in a teacup`,`masalah besar dari hal sepele`,`The argument was a storm in a teacup.`,`teacup`],[`every cloud has a silver lining`,`setiap kesulitan ada hikmahnya`,`Every cloud has a silver lining, so stay positive.`,`cloud`],[`on cloud nine`,`bahagia sekali`,`I'm on cloud nine after the news.`,`nine`],[`steal someone's thunder`,`mencuri perhatian / pujian`,`Don't steal my thunder at my own party.`,`thunder`],[`tip of the iceberg`,`baru sebagian kecil terlihat`,`The complaints are just the tip of the iceberg.`,`iceberg`],[`the calm before the storm`,`tenang sebelum masalah besar`,`The quiet morning was the calm before the storm.`,`calm`],[`go with the flow`,`mengikuti arus`,`I just go with the flow when we travel.`,`flow`]],
+`Satu cuaca satu rasa: badai di cangkir teh ☕, awan dengan lapisan perak, gunung es yang tersembunyi di bawah laut 🧊.`,`<b>Cats and dogs</b> bukan hewan jatuh dari langit; ini cuma gambaran hujan lebat.`);
+
+W(`Idiom: Sekolah & Belajar`,`Idiom favorit <b>pelajar</b> 📚. Delapan ungkapan untuk belajar dan ujian.`,[
+[`burn the midnight oil`,`begadang untuk bekerja / belajar`,`I burned the midnight oil before the exam.`,`oil`],[`learn by heart`,`menghafal luar kepala`,`She learned the poem by heart.`,`heart`],[`pass with flying colors`,`lulus dengan nilai gemilang`,`He passed with flying colors.`,`flying`],[`bookworm`,`kutu buku`,`My sister is a real bookworm.`,`worm`],[`teacher's pet`,`murid kesayangan guru`,`Nobody likes being called teacher's pet.`,`pet`],[`learn the ropes`,`belajar dasar-dasar pekerjaan`,`It takes a month to learn the ropes.`,`ropes`],[`ace a test`,`mendapat nilai sangat bagus`,`I aced the test yesterday.`,`ace`],[`cram for an exam`,`belajar kebut semalam`,`He crammed for the exam last night.`,`cram`]],
+`Garis waktu ujian: <b>learn the ropes</b> (awal) → <b>burn the midnight oil</b> / <b>cram</b> (menjelang) → <b>ace</b> / <b>pass with flying colors</b> (hasil).`,`<b>Cram</b> = belajar kebut. Hasil jangka panjang lebih baik dengan belajar rutin.`);
+
+W(`Idiom: Hubungan & Persahabatan`,`Idiom untuk <b>teman, pasangan, dan keluarga</b> 🤝.`,[
+[`a shoulder to cry on`,`orang tempat curhat`,`She was a shoulder to cry on for me.`,`shoulder`],[`hit it off`,`langsung cocok`,`We hit it off the moment we met.`,`hit`],[`fall out (with)`,`bertengkar dan menjauh`,`He fell out with his best friend.`,`fall`],[`patch things up`,`berdamai`,`They finally patched things up.`,`patch`],[`two peas in a pod`,`dua orang yang sangat mirip`,`The twins are two peas in a pod.`,`peas`],[`on good terms`,`berhubungan baik`,`We're still on good terms after the breakup.`,`terms`],[`burn bridges`,`merusak hubungan tanpa jalan balik`,`Don't burn bridges when you quit.`,`bridges`]],
+`Alur hubungan: <b>hit it off</b> → <b>fall out</b> → <b>patch things up</b>. Satu cerita, tiga idiom.`,`<b>Burn bridges</b> sering jadi nasihat di dunia kerja: tinggalkan kantor dengan baik.`);
+
+W(`Idiom: Masalah & Solusi`,`Saat ada masalah, ini ungkapan yang dipakai penutur asli ⚠️.`,[
+[`the ball is in your court`,`sekarang giliranmu memutuskan`,`I made my offer, so the ball is in your court.`,`court`],[`bite the bullet`,`menerima hal pahit dengan berani`,`I had to bite the bullet and pay the fine.`,`bullet`],[`cut corners`,`mengambil jalan pintas asal-asalan`,`Never cut corners on safety.`,`corners`],[`on thin ice`,`dalam posisi berbahaya`,`You're on thin ice with the manager.`,`ice`],[`jump the gun`,`bertindak terlalu cepat`,`Don't jump the gun, wait for the results.`,`gun`],[`a blessing in disguise`,`musibah yang ternyata berkah`,`Losing that job was a blessing in disguise.`,`blessing`],[`between a rock and a hard place`,`terjepit dua pilihan sulit`,`I'm between a rock and a hard place.`,`rock`],[`back to the drawing board`,`mulai merancang ulang`,`The plan failed, so it's back to the drawing board.`,`drawing`]],
+`Jalur masalah: <b>jump the gun</b> (terlalu cepat) → <b>on thin ice</b> (berisiko) → <b>bite the bullet</b> (hadapi) → <b>drawing board</b> (rancang ulang).`,`<b>Cut corners</b> bernada kritik: mengorbankan kualitas demi cepat.`);
+
+W(`Idiom: Dunia Kerja Profesional`,`Jargon kantor yang sering muncul di <b>rapat dan email</b> 💼.`,[
+[`think outside the box`,`berpikir kreatif`,`We need to think outside the box.`,`box`],[`touch base`,`menghubungi untuk sinkron`,`Let's touch base on Friday.`,`base`],[`ballpark figure`,`angka perkiraan kasar`,`Give me a ballpark figure for the cost.`,`ballpark`],[`hit the ground running`,`langsung gas sejak hari pertama`,`She hit the ground running in her new job.`,`ground`],[`on the back burner`,`ditunda dulu`,`The project is on the back burner.`,`burner`],[`get the ball rolling`,`memulai`,`Let's get the ball rolling with a quick meeting.`,`rolling`],[`in the loop`,`selalu mendapat kabar`,`Please keep me in the loop.`,`loop`],[`go the extra mile`,`berusaha lebih dari yang diminta`,`He always goes the extra mile for clients.`,`mile`]],
+`Urutan proyek: <b>get the ball rolling</b> → <b>hit the ground running</b> → <b>touch base</b> → <b>keep in the loop</b>.`,`Jargon ini cocok untuk email kerja ke rekan, tapi jangan berlebihan di dokumen resmi.`);
+
+W(`Slang: Gaming & Internet`,`Kamus <b>gamer</b> 🎮 yang kini dipakai juga di obrolan sehari-hari.`,[
+[`GG`,`good game, permainan bagus`,`GG, you played really well!`,`gg`],[`noob`,`pemula`,`Don't worry, everyone was a noob once.`,`noob`],[`lag`,`koneksi lemot`,`I lost because of the lag.`,`lag`],[`AFK`,`away from keyboard, sedang pergi`,`I'm AFK for five minutes.`,`afk`],[`grind`,`mengulang kerja keras demi tujuan`,`I'm grinding to reach the top rank.`,`grind`],[`clutch`,`tampil gemilang di saat genting`,`That last shot was so clutch!`,`clutch`],[`nerf / buff`,`dilemahkan / dikuatkan`,`They nerfed my favorite hero.`,`nerf`]],
+`Satu pertandingan: <b>lag</b> (masalah), <b>clutch</b> (aksi penentu), lalu <b>GG</b> (salam penutup yang sopan).`,`Di luar game, <b>grind</b> dan <b>clutch</b> dipakai juga untuk kerja dan olahraga.`);
+
+W(`Slang: Singkatan Chat A–Z`,`Singkatan <b>chat</b> 💬 yang dipakai penutur asli. Aman untuk teman, hindari di email resmi.`,[
+[`TBH`,`to be honest, jujur saja`,`TBH, I didn't like the movie.`,`tbh`],[`IMO`,`in my opinion, menurutku`,`IMO, the first one is better.`,`imo`],[`BRB`,`be right back, sebentar`,`BRB, someone is at the door.`,`brb`],[`IDK`,`I don't know, nggak tahu`,`IDK, maybe tomorrow?`,`idk`],[`OMW`,`on my way, lagi di jalan`,`OMW, wait for me!`,`omw`],[`FYI`,`for your information`,`FYI, the meeting moved to 3.`,`fyi`],[`ASAP`,`as soon as possible`,`Please reply ASAP.`,`asap`],[`TL;DR`,`too long; didn't read, ringkasan`,`TL;DR: it was a great trip.`,`dr`],[`IRL`,`in real life`,`We've never met IRL.`,`irl`]],
+`Kelompokkan: <b>opini</b> (TBH, IMO), <b>status</b> (BRB, OMW, IDK), <b>kantor</b> (FYI, ASAP).`,`<b>FYI</b> dan <b>ASAP</b> boleh di kantor, sisanya khusus chat santai.`);
+}catch(e){console.warn('materi-v96 gagal',e)}})();}catch(e){console.warn("blok gagal",e)}
+try{/* v97: Slang Australia, Uang & Belanja, Idiom Hewan lanjutan & Olahraga (contoh karangan sendiri) */
+(function(){try{
+const L=LEVELS[2];if(!L)return;const G=`📖 Vocabulary`;
+const MS=mp=>({s:`Terakhir, ini <b>peta konsep</b> 🧠 untuk merangkum semuanya. Simpan di kepala, lalu kita uji lewat kuis!`,ex:[],map:mp});
+const W=(n,intro,rows,mem,tip)=>{if(L.mods.some(m=>m.n===n))return;const ar=rows.map(r=>r[1]);
+ const quiz=rows.slice(0,6).map((r,i)=>{const w=ar.filter((_,j)=>j!==i);const o=[w[i%w.length],w[(i+3)%w.length]];const k=i%3;o.splice(k,0,r[1]);return{t:'mc',q:`Arti "${r[0]}":`,o,a:k,why:`<b>${r[0]}</b> = ${r[1]}.<br>Contoh: ${r[2]}`}});
+ rows.slice(0,3).forEach(r=>{const re=new RegExp(r[3],'i');if(re.test(r[0]))quiz.push({t:'type',q:`Lengkapi: ${r[0].replace(re,'___')} (${r[1]})`,a:[r[3].toLowerCase()],why:`<b>${r[0]}</b> = ${r[1]}.`})});
+ const mp={c:n.toUpperCase().slice(0,26),b:[{t:'📌 Bagian 1',k:rows.slice(0,4).map(r=>r[0])},{t:'📌 Bagian 2',k:rows.slice(4).map(r=>r[0])}]};
+ L.mods.push({n,g:G,steps:[{s:intro,ex:[],tbl:[[`Ungkapan`,`Arti`,`Contoh`],...rows.map(r=>[r[0],r[1],r[2]])]},{s:mem,ex:rows.slice(0,3).map(r=>r[2]),tip},MS(mp)],quiz,map:mp,fc:1,_nw:1})};
+
+W(`Slang: Australia`,`Orang Australia punya <b>slang khas</b> 🦘 yang suka memendekkan kata dan menambah akhiran -ie / -o.`,[
+[`g'day`,`halo (sapaan)`,`G'day! How's it going?`,`day`],[`arvo`,`sore hari (afternoon)`,`See you this arvo.`,`arvo`],[`no worries`,`tidak masalah, santai`,`Thanks for the lift! No worries.`,`worries`],[`heaps`,`banyak sekali`,`Thanks heaps for your help!`,`heaps`],[`barbie`,`barbeque, acara panggang`,`We're having a barbie on Sunday.`,`barbie`],[`brekkie`,`sarapan`,`Let's grab brekkie before work.`,`brekkie`],[`sunnies`,`kacamata hitam`,`I left my sunnies in the car.`,`sunnies`],[`reckon`,`kira, rasa (menurutku)`,`I reckon it will rain later.`,`reckon`]],
+`Rumus Aussie: <b>pendekkan kata + akhiran -ie / -o</b>: breakfast → brekkie, afternoon → arvo, sunglasses → sunnies.`,`Slang ini paling cocok untuk obrolan santai; di kantor internasional pakai bentuk lengkapnya.`);
+
+W(`Slang: Uang & Belanja`,`Obrolan soal <b>uang</b> 💸 dan <b>belanja</b> 🛍️ penuh slang. Delapan yang paling sering terdengar.`,[
+[`broke`,`kehabisan uang`,`I can't go out, I'm broke this week.`,`broke`],[`buck(s)`,`dolar (slang US)`,`That jacket cost fifty bucks.`,`bucks`],[`splurge`,`menghamburkan uang demi kesenangan`,`I splurged on a new phone.`,`splurge`],[`rip-off`,`harga kemahalan, penipuan halus`,`Ten dollars for water is a rip-off.`,`rip`],[`a steal`,`barang murah banget`,`At that price, the jacket is a steal.`,`steal`],[`dirt cheap`,`murah sekali`,`Vegetables are dirt cheap at the market.`,`dirt`],[`loaded`,`kaya raya`,`His uncle is absolutely loaded.`,`loaded`],[`pricey`,`mahal`,`This cafe is nice but a bit pricey.`,`pricey`]],
+`Dua kutub: <b>murah</b> (a steal, dirt cheap) vs <b>mahal</b> (rip-off, pricey), lalu keadaan dompet: <b>broke</b> vs <b>loaded</b>.`,`<b>Rip-off</b> juga dipakai sebagai kata kerja: <b>to rip someone off</b> = menipu soal harga.`);
+
+W(`Idiom: Hewan Lanjutan`,`Kebun binatang idiom jilid dua 🦁. Delapan ungkapan hewan lagi.`,[
+[`don't count your chickens`,`jangan senang sebelum pasti`,`Don't count your chickens before they hatch.`,`chickens`],[`the lion's share`,`bagian terbesar`,`He took the lion's share of the profit.`,`lion`],[`hold your horses`,`sabar, jangan buru-buru`,`Hold your horses, I'm not ready yet.`,`horses`],[`a wild goose chase`,`pengejaran sia-sia`,`The search turned into a wild goose chase.`,`goose`],[`bark up the wrong tree`,`salah sasaran`,`You're barking up the wrong tree.`,`tree`],[`when pigs fly`,`mustahil terjadi`,`He'll clean his room when pigs fly.`,`pigs`],[`smell a rat`,`curiga ada yang janggal`,`I smell a rat in that offer.`,`rat`],[`a wolf in sheep's clothing`,`orang jahat berpura-pura baik`,`That salesman is a wolf in sheep's clothing.`,`wolf`]],
+`Kelompokkan: <b>peringatan</b> (don't count your chickens, hold your horses), <b>curiga</b> (smell a rat, wolf in sheep's clothing), <b>sia-sia</b> (wild goose chase, bark up the wrong tree, when pigs fly).`,`Lanjutan dari modul "Idiom: Hewan". Kata hewannya tetap, jangan diganti: "hold your cows" ❌.`);
+
+W(`Idiom: Olahraga`,`Bahasa Inggris sering meminjam dari <b>lapangan</b> ⚽. Delapan idiom olahraga yang dipakai di kantor dan obrolan.`,[
+[`hit it out of the park`,`sukses besar`,`She hit it out of the park with her speech.`,`park`],[`throw in the towel`,`menyerah`,`He almost threw in the towel after the third failure.`,`towel`],[`on the ball`,`sigap dan paham`,`Our manager is really on the ball.`,`ball`],[`drop the ball`,`lalai, gagal menjalankan tugas`,`Sorry, I dropped the ball on that report.`,`drop`],[`a level playing field`,`kesempatan yang adil`,`Everyone deserves a level playing field.`,`level`],[`down to the wire`,`sampai detik terakhir`,`The race went down to the wire.`,`wire`],[`call the shots`,`mengambil keputusan`,`Who calls the shots in your team?`,`shots`],[`step up to the plate`,`maju mengambil tanggung jawab`,`It's time to step up to the plate.`,`plate`]],
+`Peta pertandingan: <b>on the ball</b> (siaga) → <b>down to the wire</b> (tegang) → <b>hit it out of the park</b> (menang) atau <b>drop the ball</b> / <b>throw in the towel</b> (gagal).`,`Asal-usulnya olahraga AS (baseball) dan tinju, jadi lebih sering terdengar di bahasa Inggris Amerika.`);
+}catch(e){console.warn('materi-v97 gagal',e)}})();}catch(e){console.warn("blok gagal",e)}
+try{/* v98: 3 modul baru (Rumah, Perjalanan, Musik & Hiburan) + Misi (game) untuk semua modul idiom & slang baru (contoh karangan sendiri) */
+(function(){try{
+const L=LEVELS[2];if(!L)return;const G=`📖 Vocabulary`;
+const MS=mp=>({s:`Terakhir, ini <b>peta konsep</b> 🧠 untuk merangkum semuanya. Simpan di kepala, lalu kita uji lewat kuis!`,ex:[],map:mp});
+const W=(n,intro,rows,mem,tip)=>{if(L.mods.some(m=>m.n===n))return;const ar=rows.map(r=>r[1]);
+ const quiz=rows.slice(0,6).map((r,i)=>{const w=ar.filter((_,j)=>j!==i);const o=[w[i%w.length],w[(i+3)%w.length]];const k=i%3;o.splice(k,0,r[1]);return{t:'mc',q:`Arti "${r[0]}":`,o,a:k,why:`<b>${r[0]}</b> = ${r[1]}.<br>Contoh: ${r[2]}`}});
+ rows.slice(0,3).forEach(r=>{const re=new RegExp(r[3],'i');if(re.test(r[0]))quiz.push({t:'type',q:`Lengkapi: ${r[0].replace(re,'___')} (${r[1]})`,a:[r[3].toLowerCase()],why:`<b>${r[0]}</b> = ${r[1]}.`})});
+ const mp={c:n.toUpperCase().slice(0,26),b:[{t:'📌 Bagian 1',k:rows.slice(0,4).map(r=>r[0])},{t:'📌 Bagian 2',k:rows.slice(4).map(r=>r[0])}]};
+ L.mods.push({n,g:G,steps:[{s:intro,ex:[],tbl:[[`Ungkapan`,`Arti`,`Contoh`],...rows.map(r=>[r[0],r[1],r[2]])]},{s:mem,ex:rows.slice(0,3).map(r=>r[2]),tip},MS(mp)],quiz,map:mp,fc:1,_nw:1})};
+
+W(`Idiom: Rumah & Properti`,`Rumah juga penuh kiasan 🏠. Delapan idiom bertema <b>rumah</b>.`,[
+[`home sweet home`,`rumah adalah tempat ternyaman`,`After the long trip: home sweet home!`,`sweet`],[`a roof over your head`,`tempat tinggal`,`At least we have a roof over our heads.`,`roof`],[`the walls have ears`,`hati-hati, bisa ada yang menguping`,`Speak quietly, the walls have ears.`,`walls`],[`hit the roof`,`marah besar`,`Dad hit the roof when he saw the bill.`,`hit`],[`make yourself at home`,`silakan anggap rumah sendiri`,`Come in and make yourself at home.`,`home`],[`on the house`,`gratis dari pihak penyedia`,`The dessert is on the house.`,`house`],[`spring cleaning`,`bersih-bersih besar`,`We do spring cleaning every March.`,`spring`],[`a house of cards`,`sesuatu yang rapuh`,`Their plan was a house of cards.`,`cards`]],
+`Keliling rumah: atap (roof), dinding (walls), pintu (make yourself at home), tagihan (on the house).`,`<b>Hit the roof</b> dan <b>hit the ceiling</b> artinya sama: marah besar.`);
+
+W(`Idiom: Perjalanan & Kendaraan`,`Kiasan <b>jalan dan kendaraan</b> 🚗 untuk karier dan keputusan hidup. Delapan idiom.`,[
+[`hit the road`,`berangkat`,`It's late, so let's hit the road.`,`road`],[`on the right track`,`di jalur yang benar`,`Your project is on the right track.`,`track`],[`miss the boat`,`kehilangan kesempatan`,`I missed the boat on that deal.`,`boat`],[`in the same boat`,`senasib`,`We are all in the same boat.`,`boat`],[`a back seat driver`,`orang yang sok mengatur`,`Stop being a back seat driver.`,`driver`],[`run out of steam`,`kehabisan tenaga`,`I ran out of steam halfway through.`,`steam`],[`at a crossroads`,`di persimpangan keputusan`,`I'm at a crossroads in my career.`,`crossroads`],[`live in the fast lane`,`hidup serba cepat`,`He lives in the fast lane.`,`lane`]],
+`Peta perjalanan: <b>hit the road</b> (mulai) → <b>on the right track</b> (arah benar) → <b>at a crossroads</b> (pilih) → <b>run out of steam</b> (lelah).`,`<b>Miss the boat</b> = kesempatan sudah lewat; <b>in the same boat</b> = sama-sama dalam kesulitan.`);
+
+W(`Slang: Musik & Hiburan`,`Kosakata <b>musik, film, dan serial</b> 🎬 yang sering dipakai penggemar.`,[
+[`bop`,`lagu yang enak banget`,`This song is a total bop.`,`bop`],[`jam out`,`menikmati musik dengan santai`,`We jammed out in the car.`,`jam`],[`binge-watch`,`maraton nonton`,`I binge-watched the whole series.`,`binge`],[`spoiler`,`bocoran cerita`,`No spoilers please!`,`spoiler`],[`on repeat`,`diputar berulang`,`That song has been on repeat all week.`,`repeat`],[`headliner`,`bintang utama konser`,`The headliner comes on at ten.`,`headliner`],[`cliffhanger`,`akhir cerita yang menggantung`,`The finale ended on a cliffhanger.`,`cliffhanger`],[`plot twist`,`kejutan alur cerita`,`What a plot twist!`,`twist`]],
+`Satu malam: <b>on repeat</b> (lagu favorit), <b>binge-watch</b> (serial), <b>cliffhanger</b> (bikin penasaran), jangan kasih <b>spoiler</b>.`,`<b>Spoiler alert</b> = peringatan sebelum membocorkan cerita.`);
+
+/* Misi (game skenario) otomatis untuk semua modul idiom & slang baru */
+const AN=['hop','wiggle','slide','grow','spin'];
+L.mods.forEach(m=>{const t=m.steps&&m.steps[0]&&m.steps[0].tbl;if(!m._nw||m.game||!t||t[0][0]!=='Ungkapan')return;const R=t.slice(1);
+ m.game={e:'🎯',t:'Misi: '+m.n.replace(/^(Idiom|Slang): /,''),sc:[0,2,4].filter(i=>R[i]).map((i,k)=>{const r=R[i],w=R.filter((_,j)=>j!==i),o=[w[(i+1)%w.length][0],w[(i+3)%w.length][0]],c=k%3;o.splice(c,0,r[0]);
+  return['🧑','💬','Kamu ingin bilang: “'+r[1]+'”.|Pilih ungkapan yang paling pas.',o,c,'🎉',AN[k%5],'<b>'+r[0]+'</b> = '+r[1]+'. Contoh: '+r[2]]})}});
+}catch(e){console.warn('materi-v98 gagal',e)}})();}catch(e){console.warn("blok gagal",e)}
+try{/* v99: Misi bercerita (isi ungkapan yang hilang dalam percakapan) untuk modul idiom & slang */
+(function(){try{
+const L=LEVELS[2];if(!L)return;
+const SC=[['🧑‍🤝‍🧑','☕','Temanmu bercerita'],['👩‍🏫','🏫','Kamu mendengar kalimat ini'],['🧑‍💼','💼','Rekanmu berkata'],['👨‍👩‍👧','🏠','Seseorang bilang'],['🧑‍🎤','🎬','Temanmu berkata']],AN=['wiggle','hop','grow','slide','spin'];
+L.mods.forEach(m=>{const t=m.steps&&m.steps[0]&&m.steps[0].tbl;if(!m._nw||!m.game||m._ctx||!t||t[0][0]!=='Ungkapan')return;m._ctx=1;
+ const R=t.slice(1),use=[];
+ [1,3,5,6,7,0,2,4].forEach(i=>{const r=R[i];if(!r||use.length>=3)return;const k=r[2].toLowerCase().indexOf(r[0].toLowerCase());if(k>=0)use.push([i,k])});
+ use.forEach(([i,k],n)=>{const r=R[i],w=R.filter((_,j)=>j!==i),o=[w[(i+2)%w.length][0],w[(i+4)%w.length][0]],c=(n+1)%3,s=SC[(n+i)%5];o.splice(c,0,r[0]);
+  const sentence=r[2].slice(0,k)+'____'+r[2].slice(k+r[0].length);
+  m.game.sc.push([s[0],s[1],s[2]+': “'+sentence+'”|Ungkapan apa yang pas mengisi ____ ?',o,c,'😄',AN[(n+i)%5],'<b>'+r[0]+'</b> = '+r[1]+'. Kalimat utuh: '+r[2]])})});
+}catch(e){console.warn('materi-v99 gagal',e)}})();}catch(e){console.warn("blok gagal",e)}
 </script>
 <script id="engine">
 /* ━━━━ BAGIAN 1: inti (state, belajar, kuis, hasil, misi, dialog, materi tambahan) ━━━━ */
@@ -12065,5 +12304,84 @@ Q("Perasaan yang sedang terasa sekarang:",["I am missing you.","I miss you now a
 try{if(typeof render==='function')render()}catch(e){}
 })();}catch(e){console.warn('lirik-lagu-v1 gagal',e)}
 </script>
+<script id="lirik-lagu-v2">
+try{(function(){
+const LI=LEVELS.findIndex(l=>l.id==='lagu');if(LI<0)return;const Lv=LEVELS[LI],G="🎵 Belajar dari Lagu";
+const Q=(q,c,w,why,i)=>{const o=w.slice(),k=i%(w.length+1);o.splice(k,0,c);return{t:'mc',q,o,a:k,why}};
+const T=(q,a,why)=>({t:'type',q,a:[].concat(a),why});
+const O=(q,w,a,why)=>({t:'order',q,w,a,why});
+const S=(s,ex,x)=>Object.assign({s,ex:ex||[]},x||{});
+const K=(c,...b)=>({c,b:b.map(([t,...k])=>({t,k}))});
+const MS=mp=>({s:`Terakhir, ini <b>peta konsep</b> 🧠 untuk merangkum semuanya. Simpan di kepala, lalu kita uji lewat kuis!`,ex:[],map:mp});
+const A=(n,st,qz,mp)=>{if(Lv.mods.some(m=>m.n===n))return;Lv.mods.push({n,g:G,steps:[...st,MS(mp)],quiz:qz,map:mp,_nw:1})};
+const NOTE=`Teks lirik tidak ditampilkan di app ini (hak cipta). Buka liriknya di tab lain, lalu cocokkan dengan petunjuk posisi baris.`;
+/* modul dari v94 dipindah ke level lagu + petunjuk lokasi di lirik */
+const LOC={
+[`Relative Clauses: Contact Clause (Tanpa who/that)`]:`Bait 1 baris 2 (kata ganti orang yang dicintai), bait 1 baris 3 (ucapan seseorang), dan bait 2 (kenangan bersama). Tiga kali muncul!`,
+[`There Is: Nothing & No One (Negatif Tanpa Not)`]:`Bait 2 baris 1 dan 2: dua kalimat pembuka yang sama-sama memakai there is + kata negatif.`,
+[`Kontraksi 'd: Would atau Had?`]:`Bait 1 baris 5 (I'd love to, = would) dan reff baris 6 (I'd + V3 setelah wish, = had).`,
+[`Would Love To & Will Have To`]:`Bait 1 baris 5 (would love to) dan bait 2 baris 5-6 (will have to + V1).`,
+[`Participle Clause: V-ing di Awal Kalimat`]:`Bridge baris 1: ada never + V-ing di tengah kalimat.`,
+[`Phrasal Verbs: Give In, Fade Away & Kawan-kawan`]:`Bridge: give in (baris 4) dan fade (baris 6); juga waste away (baris 2).`,
+[`When & While: Present untuk Masa Depan`]:`Reff baris 3 (when + present), bait 2 baris 2 (while + present), dan bridge baris terakhir.`};
+(window.__V94||[]).forEach(m=>{if(Lv.mods.some(x=>x.n===m.n))return;const st=m.steps.slice();st.splice(st.length-1,0,S(`📍 <b>Cari di lirikmu</b>: ${LOC[m.n]||''}`,[],{tip:NOTE}));Lv.mods.push(Object.assign({},m,{g:G,steps:st,_nw:1}))});
+
+A(`Dear God: Peta Lirik (Bedah Posisi Baris)`,[
+S(`Ini <b>peta harta karun</b> 🗺️ seluruh lagu: tiap bagian dan baris, pola grammar-nya, dan modul yang membahasnya. Bacalah liriknya di tab lain, lalu cocokkan baris demi baris. Contoh di modul adalah buatanku, bukan kutipan.`,[],{tbl:[[`Bagian · baris`,`Pola yang ada`,`Modul`],[`Bait 1 · 1-2`,`kalimat tanpa subjek, contact clause, adj + to V1`,`Contact Clause`],[`Bait 1 · 3`,`while + present, contact clause`,`When & While`],[`Bait 1 · 4`,`can't help but + V1, wish + past`,`Perasaan, Wish`],[`Bait 1 · 5`,`would love to + V1`,`Would Love To`],[`Reff · 1-2`,`the only thing … is to V1, ask … of you`,`Permohonan`],[`Reff · 3`,`when + present, much too + adj`,`When & While, Pola Kecil`],[`Reff · 4`,`who + can, we all`,`Pola Kecil`],[`Reff · 5`,`past + when + past`,`Pola Kecil`],[`Reff · 6`,`wish + had + V3 (I'd = had)`,`Wish, Kontraksi 'd`],[`Reff · akhir`,`'cause, I'm missing you (feeling verb)`,`Present Perfect & Perasaan`],[`Bait 2`,`there's + nothing / no one, shops are closed, times I've had, will have to`,`There Is, Present Perfect`],[`Bridge`,`never + V-ing, before long, give in, tell + O + to V1, someone to hold`,`Participle, Phrasal Verbs`]]}),
+S(`Strategi 3 putaran 🎧: (1) dengar santai, (2) tandai baris yang polanya kamu kenali dari tabel, (3) coba tebak artinya sebelum membuka terjemahan.`,[],{tip:NOTE})],
+[Q(`Reff baris 6 berisi pola…`,`wish + had + V3`,[`wish + past`,`can't help but + V1`],`Penyesalan masa lalu: I'd + V3 = <b>had</b>.`,1),
+Q(`Bait 2 dibuka dengan…`,`there is + kata negatif`,[`participle clause`,`when + present`],`Bait 2 baris 1-2: <b>there's nothing / no one</b>.`,0),
+Q(`Pola the only thing … is to V1 ada di…`,`Reff baris 1-2`,[`Bait 1 baris 5`,`Bridge baris 4`],`Itu inti permohonan di reff.`,2),
+Q(`Phrasal verb give in ada di bagian…`,`Bridge`,[`Reff`,`Bait 1`],`Bridge baris 4.`,0),
+O(`Susun: "Aku tak bisa menahan diri untuk tersenyum."`,[`I`,`can't`,`help`,`but`,`smile`],`I can't help but smile`,`can't help but + V1.`)],
+K(`PETA LIRIK`,[`🗺️ Bait 1`,`contact clause`,`wish + past`,`would love to`],[`🎤 Reff`,`the only thing…is to`,`when + present`,`wish + had + V3`],[`🌃 Bait 2`,`there's nothing`,`will have to`],[`🌉 Bridge`,`never + V-ing`,`give in`]));
+
+A(`Dear God: Pola Kecil (much too, who, past + when)`,[
+S(`<b>much too + adjective</b> = terlalu … banget 📏. <b>too</b> diperkuat dengan <b>much</b>. Bedakan dari <b>too much + noun</b> (terlalu banyak sesuatu).`,[`The road is <b>much too long</b>.`,`There is <b>too much</b> noise.`],{tbl:[[`Pola`,`Diikuti`,`Contoh`],[`much too`,`adjective`,`much too far`],[`too much`,`noun (uncountable)`,`too much sugar`],[`too many`,`noun (countable)`,`too many cars`]]}),
+S(`<b>who + can</b>: relative clause untuk orang, kata kerja modalnya tetap V1. Dan <b>past + when + past</b> = dua kejadian lampau berurutan: yang di klausa when terjadi lebih dulu atau bersamaan.`,[`I need a friend <b>who can listen</b>.`,`I left home <b>when</b> I <b>got</b> the call.`],{tip:`<b>We all</b> = kita semua. All menempel setelah subjek: We all need rest.`}),
+S(`📍 <b>Cari di lirikmu</b>: much too di reff baris 3, who + can di reff baris 4, past + when + past di reff baris 5.`,[],{tip:NOTE})],
+[Q(`The bag is ___ heavy for me. (terlalu banget)`,`much too`,[`too much`,`very much`],`Sebelum adjective: <b>much too</b>.`,1),
+Q(`There is ___ traffic today.`,`too much`,[`much too`,`too many`],`Traffic uncountable: <b>too much</b>.`,0),
+T(`Ketik: I know a person who ___ help you. (bisa)`,`can`,`who + <b>can</b> + V1.`),
+Q(`I arrived when the film ___.`,`started`,[`will start`,`starts`],`Past + when + <b>past</b>.`,2),
+O(`Susun: "Kita semua butuh istirahat."`,[`We`,`all`,`need`,`rest`],`We all need rest`,`We all + verb.`)],
+K(`POLA KECIL`,[`📏 much too`,`+ adjective`],[`⚖️ too much / many`,`+ noun`],[`🙋 who + can`,`+ V1`],[`⏮️ past + when + past`,`dua kejadian lampau`]));
+
+A(`Dear God: Present Perfect & Perasaan (I've had, I'm missing)`,[
+S(`<b>Present Perfect</b> (have/has + V3) menyambungkan masa lalu ke sekarang: pengalaman yang masih terasa. Di lagu, ini sering muncul di contact clause: <b>the times I've had</b> = saat-saat yang pernah kualami.`,[`The days I'<b>ve spent</b> here were good.`,`She <b>has visited</b> Bali twice.`],{tbl:[[`Pola`,`Arti`,`Contoh`],[`have/has + V3`,`pengalaman sampai sekarang`,`I've seen it.`],[`had (past)`,`dulu, selesai`,`I had a dog.`]]}),
+S(`<b>I'm missing you</b> = present continuous dengan kata kerja perasaan. Biasanya <b>miss</b> pakai simple present, tapi di lagu continuous dipakai untuk rasa yang <b>sedang terasa sekarang</b>. Di buku pelajaran, tetap utamakan <b>I miss you</b>.`,[`I <b>miss</b> you. (standar)`,`I'<b>m missing</b> you tonight. (rasa saat ini, gaya lagu)`]),
+S(`📍 <b>Cari di lirikmu</b>: times I've had di bait 2, dan I'm missing di akhir reff.`,[],{tip:NOTE})],
+[Q(`I ___ never been to Japan.`,`have`,[`had`,`am`],`Pengalaman: <b>have + V3</b>.`,1),
+Q(`The memories I ___ with her are precious.`,`have shared`,[`shared have`,`am sharing`],`Present perfect: have + V3.`,0),
+T(`Ketik V3 dari see: I have ___ that film.`,`seen`,`see, saw, <b>seen</b>.`),
+Q(`Bentuk standar di buku untuk "aku rindu kamu":`,`I miss you.`,[`I am miss you.`,`I missing you.`],`Kata kerja perasaan: <b>simple present</b>.`,2),
+O(`Susun: "Aku sudah mengunjungi Bali."`,[`I`,`have`,`visited`,`Bali`],`I have visited Bali`,`have + V3.`)],
+K(`PRESENT PERFECT & PERASAAN`,[`🌉 Rumus`,`have/has + V3`],[`💭 Perasaan`,`I miss you`,`I'm missing you (gaya lagu)`],[`🔗 Contact clause`,`the times I've had`]));
+/* v3: Peta Lirik jadi bedah SATU HALAMAN (arti + pola per baris), tanpa menyalin lirik */
+{const BN=`Dear God: Bedah Lengkap Satu Halaman`;const m=Lv.mods.find(x=>x.n===`Dear God: Peta Lirik (Bedah Posisi Baris)`);
+if(m){m.n=BN;
+m.steps=[S(`🗺️ <b>Bedah seluruh lagu dalam satu tabel</b>. Buka liriknya di tab lain, lalu baca tabel ini dari atas ke bawah. Kolom <b>Isi</b> menjelaskan maksud barisnya dengan kata-kataku, kolom <b>Pola</b> menunjukkan grammar yang bersembunyi di sana.`,[],{tbl:[[`Posisi`,`Isi (maksudnya)`,`Pola grammar`],
+[`Bait 1 · 1`,`Jalan sepi, melewati perbatasan negara bagian yang dingin.`,`kalimat tanpa subjek (I dibuang), gaya catatan harian`],
+[`Bait 1 · 2`,`Jauh dari orang tercinta; sulit menemukan tujuan hidup.`,`contact clause; adjective + to V1`],
+[`Bait 1 · 3`,`Teringat ucapan seseorang sambil merenung.`,`while + present; contact clause (past)`],
+[`Bait 1 · 4`,`Tak bisa menahan diri berharap dia ada di sana.`,`can't help but + V1; wish + past`],
+[`Bait 1 · 5`,`Kembali ke tempat yang ingin sekali ia tuju.`,`would love to + V1 ('d = would)`],
+[`Reff · 1-2`,`Satu-satunya permintaan kepada Tuhan: peluk dia saat aku tak ada.`,`the only thing + S + V + is to V1; ask … of you; when + present`],
+[`Reff · 3`,`Saat aku terlalu jauh.`,`when + present (masa depan); much too + adjective`],
+[`Reff · 4`,`Kita semua butuh orang yang bisa setia.`,`who + can; we all`],
+[`Reff · 5`,`Aku meninggalkannya justru saat menemukannya.`,`past + when + past`],
+[`Reff · 6`,`Kini menyesal tidak tinggal.`,`wish + had + V3 ('d = had)`],
+[`Reff · akhir`,`Kesepian, lelah, kembali merindukannya.`,`'cause = because; kata kerja perasaan di continuous`],
+[`Bait 2 · 1-2`,`Tak ada apa pun dan siapa pun di jalan gersang saat kota tertidur.`,`there's + nothing / no one; while + present`],
+[`Bait 2 · 3`,`Semua toko tutup.`,`be + V3 sebagai keadaan (stative passive)`],
+[`Bait 2 · 4`,`Teringat saat-saat bersamanya.`,`can't help but + V1; contact clause + present perfect`],
+[`Bait 2 · 5-6`,`Foto dan kenangan yang akan menolongnya bertahan.`,`will have to + V1`],
+[`Bridge · 1-2`,`Sebagian orang terus mencari tanpa menemukan jalan, lalu cepat layu.`,`never + V-ing (participle clause); before long`],
+[`Bridge · 3-4`,`Ia menemukan seseorang, ada dorongan untuk tinggal, tapi ia mengalah pada sifat egois.`,`tell + O + to V1; give in`],
+[`Bridge · 5-6`,`Betapa rindu seseorang untuk dipeluk saat harapan memudar.`,`noun + to V1; when + present; begin to V1`]],tip:`Teks lirik tidak ditampilkan (hak cipta); semua isi di atas parafrasa. Mau dalami satu pola? Buka modul lain di level ini sesuai kolom Pola.`}),m.steps[m.steps.length-1]]}
+const _p=window.pathOf;window.pathOf=function(li){const r=_p(li),L=LEVELS[li];if(L&&L.id==='lagu'&&r[0]){const k=L.mods.findIndex(x=>x.n===BN);if(k>=0)r[0].ids=[k].concat(r[0].ids.filter(x=>x!==k))}return r}}
+})();}catch(e){console.warn('lirik-lagu-v2 gagal',e)}
+</script>
+
 </body>
 </html>
